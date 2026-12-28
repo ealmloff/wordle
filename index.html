@@ -50,7 +50,7 @@
       <div class="line flat">
         <label for="preset">Opening words</label>
         <select id="preset">
-          <option value="balanced">Balanced pair</option>
+          <optgroup id="pairPresets" label="No shared letters"></optgroup>
           <option value="optimal_answers">Answer words</option>
           <option value="optimal_all">All guesses</option>
           <option value="optimal_disjoint">No repeats</option>
@@ -79,7 +79,7 @@
   <section class="spread" id="duos">
     <div>
       <h2>Perfect <em>pairs</em>.</h2>
-      <p>Ten distinct letters. Nearly equal solo scores. Why do the clues still overlap?</p>
+      <p>Ten distinct letters. Why do the clues still overlap?</p>
       <div class="pairlist">
         <table>
           <thead><tr><th>Player 1</th><th>Player 2</th><th>Solo bits</th><th>Joint bits</th></tr></thead>

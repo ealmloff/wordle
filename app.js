@@ -11,7 +11,10 @@ function strategy(n,key) {
   if(n>1) return data.multiplayer[n-2][key];
   return solo(key==='optimal_answers'?'raise':'soare');
 }
-const duos=['coast liner','curse talon','snail truce','spire talon','clone tapir','carol suite','cairn slope','coral heist','scone tapir'].map(s=>s.split(' '));
+const duos=['coast liner','curse talon','snail truce','spire talon','clone tapir','carol suite','cairn slope','coral heist','scone tapir','other snail'].map(s=>s.split(' '));
+for(const pair of duos) {
+  $('pairPresets').append(new Option(pair.map(upper).join(' + '),pair.join(' ')));
+}
 const icons={
   play:'M6 4v16l13-8z',pause:'M8 5v14M16 5v14',step:'M5 5v14l10-7zM19 5v14',
   back:'M19 5v14L9 12zM5 5v14', replay:'M3 4v6h6M3.5 10a9 9 0 1 1 1.7 8',
@@ -153,7 +156,8 @@ function load(words,mode='custom',jump=false) {
     'One secret word. Watch each guess narrow the field.':
     'One secret word. Everyone guesses at once, then shares the clues.';
   selectSize('players',words.length);
-  $('preset').querySelector('[value=balanced]').hidden=words.length!==2;
+  $('pairPresets').hidden=words.length!==2;
+  $('pairPresets').disabled=words.length!==2;
   $('preset').value=mode;
   $('inputs').innerHTML=words.map((word,i)=>`<label class="slot">
     <input aria-label="Player ${i+1} opener" maxlength="5" spellcheck="false" autocomplete="off" value="${upper(word)}"><small></small></label>`).join('');
@@ -163,11 +167,20 @@ function load(words,mode='custom',jump=false) {
   });
   editTeam();
 }
+function loadPair(pair,jump=false) {
+  load(pair,pair.join(' '),jump);
+}
 options('players',n=>{
-  if(n===2) load(duos[0],'balanced');
+  if(n===2) loadPair(chosen);
   else load(strategy(n,'optimal_answers').words,'optimal_answers');
 });
-$('preset').onchange=({target:{value}})=>load(value==='balanced'?duos[0]:strategy($('inputs').childElementCount,value).words,value);
+$('preset').onchange=({target:{value}})=>{
+  const pair=duos.find(words=>words.join(' ')===value);
+  if(pair) {
+    choosePair(pair);
+    loadPair(pair);
+  } else load(strategy($('inputs').childElementCount,value).words,value);
+};
 for(const id of ['step','back','replay']) $(id).innerHTML=icon(id);
 $('new').innerHTML=icon('new')+'New game';
 $('sound').innerHTML=icon('mute')+'Sound off';
@@ -203,7 +216,6 @@ new IntersectionObserver(([entry])=>{
 
 // Shared information
 const blue='#163cff';
-load(duos[0],'balanced');
 function text(x,y,label,size=14,color=blue) {
   return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="middle">${label}</text>`;
 }
@@ -216,6 +228,7 @@ function highlight(id,i) {
 }
 const rivals=['raise','slate'];
 let chosen=duos[0], comparing=false;
+loadPair(chosen);
 function pairScore([a,b]) {
   const h1=solo(a).joint_entropy, h2=solo(b).joint_entropy;
   const joint=evaluate([a,b]).joint_entropy;
@@ -255,14 +268,15 @@ selectable('pairs',duos,words=>{
   const {h1,h2,joint}=pairScore(words);
   return `<td><button aria-label="Compare ${words.join(' and ')}">${upper(words[0])}</button></td><td>${upper(words[1])}</td>
     <td title="Gap: ${fmt(Math.abs(h1-h2),4)} bits">${fmt(h1,3)} / ${fmt(h2,3)}</td><td>${fmt(joint,3)}</td>`;
-},pair=>{
+},choosePair);
+function choosePair(pair) {
   chosen=pair;
   comparing=false;
   venn();
   resetRace();
-});
+}
 $('compare').onclick=()=>{comparing=!comparing;venn()};
-$('playPair').onclick=()=>load(comparing?rivals:chosen,comparing?'custom':'balanced',true);
+$('playPair').onclick=()=>comparing?load(rivals,'custom',true):loadPair(chosen,true);
 venn();
 
 // Both teams play the same sequence of secrets. Each batch reveals one round.
@@ -395,7 +409,7 @@ showSolo('raise');
 
 // Team scaling and conditional gains
 let teamSize=3;
-$('teamMode').innerHTML=[...$('preset').options].slice(1,-1).map(o=>o.outerHTML).join('');
+$('teamMode').innerHTML=[...$('preset').querySelectorAll(':scope > option:not(:disabled)')].map(o=>o.outerHTML).join('');
 function scaling() {
   const mode=$('teamMode').value;
   const key=$('metric').value;
