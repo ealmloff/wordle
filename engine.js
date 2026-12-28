@@ -89,3 +89,21 @@ function simulate(words,secret) {
   }
   return rows;
 }
+
+// Answers with identical feedback share a plan. Visit each branch only once.
+function solveRounds(words) {
+  const rounds=new Map();
+  function visit(pool,guesses,round) {
+    for(const {list} of partition(guesses,pool)) {
+      if(guesses.includes(list[0])) {
+        rounds.set(list[0],round);
+      } else if(round===6) {
+        for(const answer of list) rounds.set(answer,7);
+      } else {
+        visit(list,planRound(list,words.length),round+1);
+      }
+    }
+  }
+  visit(answers,words,1);
+  return rounds;
+}

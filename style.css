@@ -25,8 +25,6 @@ header::after, .spread::after, #match::after {
 }
 header { padding:38px 0; gap:4vw }
 #logo { width:clamp(242px,30vw,392px); margin-right:auto; color:var(--blue) }
-#logo .cursor { animation:blink 1.6s steps(1,end) infinite }
-@keyframes blink { 70%{opacity:0} }
 nav { gap:clamp(16px,2.6vw,42px); font-size:18px }
 nav a { color:var(--ink) }
 nav a:hover { color:var(--blue) }
@@ -53,8 +51,6 @@ p { margin:14px 0 24px; max-width:54ch }
 .right,#explode { right:8px }
 .live,#explode { bottom:10px; display:flex; align-items:center; gap:7px; padding:2px 5px; color:var(--blue) }
 .live::before { content:""; width:7px; height:7px; border-radius:100%; background:currentColor }
-.live.running::before { animation:pulse 1.8s infinite }
-@keyframes pulse { 60%{box-shadow:0 0 0 5px #163cff26} 100%{box-shadow:0 0 0 7px transparent} }
 #board { color:var(--blue); user-select:none }
 #board text,#venn text,#curve text,#bars text { font-family:var(--mono) }
 .layer { transition:transform .65s cubic-bezier(.22,.74,.23,1) }
@@ -89,8 +85,14 @@ input[aria-invalid=true]:not([type=range]) { color:#a2341a; border-color:#a2341a
 small,.micro { display:block; color:var(--muted); font-size:12px }
 #stats { text-align:center; padding:10px 0 15px; border-bottom:1px solid var(--rule) }
 output { color:var(--blue); font-size:15px }
-#pool { display:block; width:100% }
-#remaining { text-align:right }
+.timeline { overflow-x:auto }
+#pool { position:relative; display:flex; height:140px; color:var(--blue) }
+#pool svg { position:absolute; height:100%; pointer-events:none }
+#pool :is(button,span) { position:relative; flex:1; text-align:center; display:block; font:12px var(--mono); padding:117px 0 8px }
+#pool b { position:absolute; inset:calc(var(--y) - 22px) 0 auto; font-weight:400 }
+#pool b::after { content:""; display:block; margin:3px auto; background:white; width:7px; height:7px; border:2px solid var(--blue); border-radius:50% }
+#pool button:is(:hover,[aria-pressed=true]) { background:#163cff0d; font-weight:bold }
+#pool [aria-pressed=true] b::after { background:var(--blue) }
 #survivors { margin:10px 0; color:var(--blue); min-height:2.9em; overflow-wrap:anywhere }
 summary { width:fit-content }
 #settings .inline { margin:10px 0 }
@@ -111,30 +113,41 @@ tr.active td { color:var(--blue) }
 td button { color:inherit; font-weight:700; letter-spacing:.06em }
 table + small, figure + small, #alphabet + small { margin-top:14px }
 .pairlist td { padding-block:10px }
+.pairlist :is(td,th):nth-child(3) { width:39%; padding-inline:10px }
+.axis { display:flex; justify-content:space-between }
+.balance { position:relative; height:2px; background:#d7dbe8 }
+.balance i { position:absolute; inset:0 calc(100% - max(var(--a),var(--b))) 0 min(var(--a),var(--b)); background:var(--blue) }
+.balance::before,.balance::after { content:""; position:absolute; z-index:1; left:var(--a); transform:translate(-50%,-40%); width:7px; height:7px; background:var(--blue); border:1px solid var(--blue); border-radius:50% }
+.balance::after { left:var(--b); background:var(--paper); width:5px; height:5px }
+.pairlist th::before { color:var(--blue); margin-right:5px }
+.pairlist th:first-child::before { content:"●" }
+.pairlist th:nth-child(2)::before { content:"○" }
 #venn { margin:4% 0 }
-#venn .set { animation:merge .8s cubic-bezier(.2,.7,.2,1) backwards }
-#venn .shared { animation:appear .5s .22s backwards }
-@keyframes appear { from { opacity:0 } }
-@keyframes merge { from { transform:translateX(var(--from)); opacity:.3 } }
 #match { padding:30px 0 54px }
-#match .inline { margin:0 }
-#race { display:grid; grid-template-columns:1fr 1fr; margin:30px 3% 0; text-align:center }
+.comparison { display:grid; grid-template-columns:47% 47%; gap:6%; align-items:start }
+.comparison > * { min-width:0 }
+#teams { padding:28px 6% 12px }
+#rounds { padding:0 9% 24px; font:13px var(--mono) }
+#rounds > div { display:grid; grid-template-columns:3em 1fr 3.5em; align-items:center; text-align:right; gap:3px 10px; padding:10px 0; border-bottom:1px solid #dce2fa }
+#rounds b { grid-row:span 2; text-align:left; font-weight:400 }
+#rounds i { height:13px; background:var(--blue) }
+:is(#teams,#soloKey) span::before { height:10px; width:17px; border:none; margin-bottom:0; background:var(--blue) }
+#rounds i:nth-of-type(2),.tally i:last-child,:is(#teams,#soloKey) span:last-child::before,#soloHistogram i:nth-child(2) { background:repeating-linear-gradient(120deg,var(--blue) 0 1px,#e2e7ff 1px 4px) }
+#race { display:grid; grid-template-columns:1fr 1fr; text-align:center; padding:20px 0 }
 #race > div + div { border-left:1px dashed #8fa4ff }
-#race strong { font: bold 16px var(--mono); color:var(--blue) }
-.track { min-height:196px; margin:22px auto 8px; display:grid; grid-template-columns:1fr 1fr; width:min(94%,380px); align-content:start; row-gap:12px }
+#race strong,#race output { font: 13px var(--mono); color:var(--blue) }
+.track { margin:12px auto; display:grid; justify-items:center; gap:4px }
 .track .tiles { margin:0 }
-.track .ghost b { border:1px dashed #adbcff; background:transparent }
-.track .tiles:last-child:nth-child(odd) { grid-column:1/-1; justify-self:center }
-.flip b { animation:flip .4s backwards }
-@keyframes flip { from { transform:rotateX(90deg); opacity:0 } }
-#race output { display:block; min-height:28px }
-#score { text-align:center; margin:16px 0 24px }
-.tally { display:flex; margin:12px auto 0; width:80%; gap:2px; align-items:end; height:24px }
-.tally i { background:var(--blue); height:100%; transition:width .3s }
+.track .tiles:nth-child(even):not(:last-child) { margin-bottom:6px }
+.track .tiles b { width:23px; height:24px; font-size:16px }
+#score { display:grid; grid-template-columns:1fr .75fr 1fr; gap:9px 0 }
+#score button { flex-direction:column; gap:2px; padding:6px 0; font-size:clamp(10px,1.1vw,13px) }
+#score button:is(:hover,[aria-pressed=true]) { background:var(--soft); text-decoration:none }
+#score strong { font:32px Georgia,serif; letter-spacing:-.04em }
+.tally { display:flex; grid-column:1/-1; gap:2px; height:20px }
+.tally i { background:var(--blue) }
 .tally i:nth-child(2) { background:#ced8ff }
-.tally i:last-child { background:repeating-linear-gradient(120deg,var(--blue) 0 1px,transparent 1px 4px) }
-#bars rect { cursor:crosshair; transform-origin:bottom; transform-box:fill-box; animation:rise .45s ease-out backwards }
-@keyframes rise { from{transform:scaleY(.02)} }
+#bars rect { cursor:crosshair }
 #bucket { width:84%; margin:0 8%; accent-color:var(--blue) }
 #inspect { padding:12px 8% 20px; min-height:118px; font:13px var(--mono) }
 .tiles { display:inline-flex; gap:3px; margin-right:12px; vertical-align:middle }
@@ -143,16 +156,20 @@ table + small, figure + small, #alphabet + small { margin-top:14px }
 .tiles .c2 { background:#74e7af }
 #inspect small { margin-top:10px }
 #inspect > span { display:inline-flex; margin-block:2px }
-.legend { justify-content:center; padding-bottom:20px; flex-wrap:wrap }
+.legend { display:flex; justify-content:center; padding-bottom:20px; flex-wrap:wrap }
 .legend span::before { content:""; display:inline-block; width:21px; margin:0 8px 4px 0; border-top:2px dashed var(--muted) }
 .legend span:first-child::before { border-top:2px solid var(--blue) }
-#curve path { animation:trace 1s ease-out }
-@keyframes trace { from { stroke-dashoffset:700 } }
+#soloRounds { margin-top:14px; padding:18px 6%; text-align:center }
+#soloKey { padding:0; gap:6px 16px }
+#soloHistogram { display:flex; position:relative; height:112px; margin:14px 0 34px 30px; font:12px var(--mono); border-bottom:1px solid var(--blue) }
+#soloHistogram small { position:absolute; left:0; width:100%; height:0; border-bottom:1px solid #ccd5ff; text-align:left; text-indent:-31px; line-height:0 }
+#soloHistogram div { flex:1; position:relative; display:flex; align-items:end; justify-content:center; gap:3px }
+#soloHistogram i { width:30%; max-width:26px; background:var(--blue) }
+#soloHistogram span { position:absolute; bottom:-22px }
 #curve circle { cursor:pointer }
 #s4 .line:first-child { padding-top:0 }
 .gain { display:grid; grid-template-columns:60px 1fr 70px; align-items:center; margin:13px 0; font:14px var(--mono); gap:12px }
-.gain i { background:var(--blue); height:16px; animation:grow .5s both; transform-origin:left }
-@keyframes grow { from { transform:scaleX(0) } }
+.gain i { background:var(--blue); height:16px }
 #teamStats { margin:18px 0 }
 #alphabet { display:grid; grid-template-columns:repeat(13,1fr); gap:4px }
 #alphabet div { font:14px var(--mono); text-align:center; color:#586288; padding:5px 0; background:#eef0f7 }
@@ -167,6 +184,8 @@ footer { justify-content:space-between; padding:28px 0 60px; align-items:start; 
 footer details { flex:1; min-width:140px }
 footer p { font:16px/1.5 Georgia,serif }
 @media(max-width:1000px){
+  .pairlist th { font-size:10px; padding-inline:3px }
+  .pairlist :is(td,th):nth-child(3) { padding-inline:6px }
   .opening { grid-template-columns:51% 1fr; gap:0 4% }
   body { width:93% }
   .spread { padding-block:34px 42px }
@@ -203,21 +222,24 @@ footer p { font:16px/1.5 Georgia,serif }
   .tiles b { width:22px; height:24px }
   #match { padding:14px 0 36px }
   #match .line { flex-wrap:wrap }
-  #race { margin:26px 6% 0 }
+  .comparison { display:flex; flex-direction:column; gap:24px; align-items:stretch }
+  #teams,#soloKey { font-size:11px; gap:8px }
   #race strong,#race output { font-size:12px }
-  #race output { min-height:40px }
-  .track { display:flex; flex-direction:column; gap:4px; align-items:center; min-height:236px; margin:14px auto 6px }
-  .track .tiles:nth-child(even) { margin-bottom:4px }
-  .track { width:100% }
   #venn text, #bars text, #curve text { font-size:18px }
   #venn text[font-size="11"] { font-size:12px }
   #venn text[font-size="21"] { font-size:23px }
   footer details { flex-basis:100% }
-  #score { font-size:11px }
+  #score button { font-size:clamp(10px,2.9vw,13px) }
   #alphabet { grid-template-columns:repeat(9,1fr) }
 }
 @media(max-width:380px){
   .pairlist td, .pairlist button { font-size:11px }
+  .axis { justify-content:center; font-size:0 }
+  .axis span { font-size:10px }
+  #teams,#soloKey { font-size:10px }
+  .pairlist th::before { margin-right:2px }
+  #rounds { font-size:12px }
+  #pool :is(button,span) { font-size:11px }
   .track .tiles b { width:20px }
   #new .icon, #sound .icon { display:none }
   .line { flex-wrap:wrap }

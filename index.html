@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wordle Lab — Playing together</title>
   <meta name="description" content="Watch a game unfold. Compare balanced Wordle pairs and design an opening for one to five players.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=charts1">
   <script defer src="data.js"></script>
-  <script defer src="engine.js"></script>
-  <script defer src="machine.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="engine.js?v=charts1"></script>
+  <script defer src="machine.js?v=charts1"></script>
+  <script defer src="app.js?v=charts1"></script>
 </head>
 <body>
 <header id="top">
@@ -51,6 +51,7 @@
         <label for="preset">Opening words</label>
         <select id="preset">
           <optgroup id="pairPresets" label="No shared letters"></optgroup>
+          <option value="pair" id="fromPair">Build from pair</option>
           <option value="optimal_answers">Answer words</option>
           <option value="optimal_all">All guesses</option>
           <option value="optimal_disjoint">No repeats</option>
@@ -60,8 +61,8 @@
       </div>
       <div id="inputs"></div>
       <div id="stats" class="micro"></div>
-      <div class="line flat"><span>Possible answers</span><output id="remaining"></output></div>
-      <canvas id="pool" width="1616" height="230" aria-label="One square per possible answer"></canvas>
+      <div class="line flat"><span>Possible answers</span><small>Log scale · pick a guess</small></div>
+      <div class="paper timeline"><div id="pool" role="group" aria-label="Answers remaining after each guess"></div></div>
       <div class="micro" id="survivors"></div>
       <div class="line flat extra">
       <details id="settings">
@@ -82,7 +83,7 @@
       <p>Ten distinct letters. Why do the clues still overlap?</p>
       <div class="pairlist">
         <table>
-          <thead><tr><th>Player 1</th><th>Player 2</th><th>Solo bits</th><th>Joint bits</th></tr></thead>
+          <thead><tr><th>Player 1</th><th>Player 2</th><th><span class="axis">5.0 <span>Solo bits</span> 5.5</span></th><th>Joint bits</th></tr></thead>
           <tbody id="pairs"></tbody>
         </table>
       </div>
@@ -98,20 +99,31 @@
   <section id="match">
     <div class="line flat">
       <h3>Head to head</h3>
-      <div class="inline"><button id="racePlay">Pause</button><button id="fast">Run 100</button><button id="reset">Reset</button></div>
+      <span class="micro">All 2,315 answers · fewer rounds wins</span>
     </div>
-    <figure class="paper">
-      <span class="label left">FIG_003</span><span class="label right">[ Same secret ]</span>
-      <div id="race"></div>
-      <div id="score" class="micro"></div>
-    </figure>
+    <div class="comparison">
+      <figure class="paper">
+        <span class="label left">FIG_003</span><span class="label right">[ Solve rounds ]</span>
+        <div class="legend micro" id="teams"></div>
+        <div id="rounds" role="group" aria-label="Answers solved per round"></div>
+      </figure>
+      <div>
+        <div id="score" role="group" aria-label="Filter example games by outcome"></div>
+        <div class="line flat">
+          <button id="prevGame" aria-label="Previous example">← Prev</button>
+          <output id="example"></output>
+          <button id="nextGame" aria-label="Next example">Next →</button>
+        </div>
+        <div id="race" class="paper"></div>
+      </div>
+    </div>
   </section>
   <section class="spread solo" id="s1">
     <div>
       <h2>One <em>guess</em>.</h2>
       <p>One bar per clue pattern. A flatter skyline gives more information. Pick a bar to see the answers.</p>
       <div class="inline" id="words">
-        <button>RAISE</button><button>CRATE</button><button>ADIEU</button><button>FUZZY</button>
+        <button></button><button></button><button>RAISE</button><button>FUZZY</button>
         <input id="single" placeholder="TYPE…" maxlength="5" spellcheck="false" aria-label="Test another guess" autocomplete="off">
       </div>
       <figure class="paper">
@@ -121,6 +133,11 @@
         <div id="inspect"></div>
       </figure>
       <div class="line flat"><span id="singleStats" class="micro" role="status"></span><button class="solid run" id="playSolo">Simulate</button></div>
+      <figure class="paper" id="soloRounds">
+        <div class="legend micro" id="soloKey"></div>
+        <div id="soloHistogram" role="group" aria-label="Percent of answers solved in each number of guesses"></div>
+        <figcaption class="micro">Solo guesses to solve · 2,315 answers</figcaption>
+      </figure>
     </div>
     <div>
       <h3>Solo rankings</h3>
@@ -128,7 +145,12 @@
         <select id="dictionary" aria-label="Rankings dictionary"><option value="answers">Answers only</option><option value="all">All guesses</option></select>
         <select id="sort" aria-label="Rank openers by"><option value="entropy">Most bits</option><option value="avg_guesses">Fewest guesses</option><option value="exp_rem">Fewest left</option></select>
       </div>
-      <table><thead><tr><th>Opener</th><th>Bits</th><th>Avg left</th><th>Guesses</th></tr></thead><tbody id="ranking"></tbody></table>
+      <table>
+        <thead><tr><th>Your pair</th><th>Bits</th><th>Avg left</th><th>Guesses</th></tr></thead>
+        <tbody id="pairSolo"></tbody>
+        <tbody><tr><th colspan="4">Top openers</th></tr></tbody>
+        <tbody id="ranking"></tbody>
+      </table>
       <small>Selected openers · lower guesses are better. Full-game averages use a greedy solver.</small>
     </div>
   </section>
@@ -162,7 +184,7 @@
     <summary>Data &amp; method</summary>
     <p>2,315 equally likely <a href="https://gist.github.com/cfreshman/a03ef2cba789d8cf00c08f767e0fad7b">original answers</a> and 10,657 <a href="https://gist.github.com/cfreshman/cdcdf777450c5b5301e439061d29694c">other guesses</a>. Not the current NYT list.</p>
     <p>Bits = −Σ p log₂ p, where p is the fraction of answers giving each feedback pattern. Joint scores use all players’ patterns together. Even distinct letters can rule out the same answers. Shared bits = sum of solo scores − joint score.</p>
-    <p>Scores are exact; team sets are search results, not proven optima. Head-to-head wins go to the pair that solves in fewer rounds.</p>
+    <p>Scores are exact; team sets are search results, not proven optima. “Build from pair” starts with the first word, adds its partner, then adds the answer with the biggest information gain at each step. Head-to-head wins go to the pair that solves in fewer rounds.</p>
     <p>The live solver picks distinct remaining answers for up to six rounds. Clues arrive one row at a time, but everyone locks in before each round. Solo rankings use a separate greedy entropy solver with a bonus for possible answers.</p>
   </details>
   <a href="https://github.com/ealmloff/wordle">Source ↗</a>
