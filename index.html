@@ -1,424 +1,172 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How Many Bits Is a Wordle Guess? — Simultaneous N-Player Information Theory</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordle Lab — Playing together</title>
+  <meta name="description" content="Watch a game unfold. Compare balanced Wordle pairs and design an opening for one to five players.">
   <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="machine.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top"><span class="brand-dot"></span> WORDLE · INFORMATION THEORY</a>
-    <nav class="nav-links">
-      <a href="#s1">01 Single Opener</a>
-      <a href="#s2">02 Mutual Info</a>
-      <a href="#s3">03 N-Player Scaling</a>
-      <a href="#s4">04 Overlap Paradox</a>
-      <a href="#s5">05 Live Sandbox</a>
-    </nav>
-  </div>
+<header id="top">
+  <a id="logo" href="#top" aria-label="Wordle Lab"></a>
+  <nav aria-label="Experiments">
+    <a href="#s5">Simulator</a><a href="#duos">Pairs</a><a href="#s1">Solo</a><a href="#s2">Teams</a>
+  </nav>
+  <button id="sound" aria-pressed="false"></button>
 </header>
-
-<main class="page" id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="kicker">SIMULATION REPORT · 2,315 ANSWERS × 12,972 GUESSES</div>
-    <h1>How Many Bits Is a Wordle Guess?</h1>
-    <p class="hero-sub">
-      Wordle is a noisy channel with 243 possible symbols per turn. By computing exact Shannon entropy,
-      joint partitions, and mutual information across all 2,315 answers, we can find the optimal solo opener —
-      and the exact word sets for <em>N</em> players firing simultaneously.
-    </p>
-
-    <div class="telemetry-grid">
-      <div class="telemetry-cell">
-        <div class="telemetry-label">Answer Entropy Ceiling</div>
-        <div class="telemetry-val">11.177 bits</div>
-        <div class="telemetry-sub">log₂(2,315) uniform prior</div>
+<main>
+  <section class="spread opening" id="s5">
+    <div class="intro">
+      <h1>Wordle for <em id="number">two</em>.</h1>
+      <p>One secret word. Everyone guesses at once, then shares the clues.</p>
+    </div>
+    <figure class="machine">
+      <div class="paper" id="stage">
+        <span class="label left">FIG_001</span>
+        <span class="label right">[ Word machine ]</span>
+        <span class="live" id="live"></span>
+        <svg viewBox="0 0 660 500" id="board" role="img" aria-label="Animated mechanical guess board"></svg>
+        <button id="explode" aria-pressed="false" title="Separate the layers">Explode view</button>
       </div>
-      <div class="telemetry-cell">
-        <div class="telemetry-label">Best Solo Answer (N=1)</div>
-        <div class="telemetry-val">RAISE · 5.878b</div>
-        <div class="telemetry-sub">CRATE best full game: 3.433</div>
+      <figcaption class="transport">
+        <button id="play" class="solid"></button>
+        <button id="back" aria-label="Previous guess" title="Previous guess"></button>
+        <button id="step" aria-label="Next guess" title="Next guess"></button>
+        <button id="replay" aria-label="Replay this game" title="Replay this game"></button>
+        <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+        <button id="new">New game</button>
+      </figcaption>
+    </figure>
+    <div class="setup">
+      <div class="line">
+        <span>Players</span>
+        <div id="players" class="options" role="group" aria-label="Number of players"></div>
       </div>
-      <div class="telemetry-cell">
-        <div class="telemetry-label">Best 3-Player Answers</div>
-        <div class="telemetry-val">10.769 bits</div>
-        <div class="telemetry-sub">CRANE · DOUGH · SPILT (96.3%)</div>
+      <div class="line flat">
+        <label for="preset">Opening words</label>
+        <select id="preset">
+          <option value="balanced">Balanced pair</option>
+          <option value="optimal_answers">Answer words</option>
+          <option value="optimal_all">All guesses</option>
+          <option value="optimal_disjoint">No repeats</option>
+          <option value="naive_top_n">Top solo picks</option>
+          <option value="custom" disabled>Custom</option>
+        </select>
       </div>
-      <div class="telemetry-cell">
-        <div class="telemetry-label">Best 5-Player Answers</div>
-        <div class="telemetry-val">11.155 bits</div>
-        <div class="telemetry-sub">SLACK·BROWN·FUDGE·MYRRH·PIVOT</div>
+      <div id="inputs"></div>
+      <div id="stats" class="micro"></div>
+      <div class="line flat"><span>Possible answers</span><output id="remaining"></output></div>
+      <canvas id="pool" width="1616" height="230" aria-label="One square per possible answer"></canvas>
+      <div class="micro" id="survivors"></div>
+      <div class="line flat extra">
+      <details id="settings">
+        <summary>Choose a secret word</summary>
+        <div class="inline">
+          <input id="secret" aria-label="Secret answer" maxlength="5" placeholder="PEACH" autocomplete="off" spellcheck="false">
+          <button id="set">Run</button><button id="worst">Worst case</button>
+        </div>
+        <small id="error" role="status"></small>
+      </details>
+      <details><summary>Guess log</summary><div id="history"></div></details>
       </div>
     </div>
   </section>
-
-  <!-- SECTION 01 -->
-  <section class="section" id="s1">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <h2>The Information Theory of a Single Guess</h2>
-    </div>
-
-    <div class="prose prose-col">
-      <p>
-        Before Turn 1, the hidden answer is uniformly distributed over 2,315 words. The initial uncertainty is
-        <strong>H(W) = log₂(2315) ≈ 11.1768 bits</strong>. Every guess <em>g</em> maps each answer into one of
-        3⁵ = 243 possible color patterns (Gray, Yellow, Green). That partitions the 2,315 answers into buckets
-        of sizes <em>c₁, c₂, …, c₂₄₃</em>.
-      </p>
-      <p>
-        A great opening word does not try to guess the answer directly — it tries to flatten the bucket histogram
-        so every pattern cuts the search space as evenly as possible. The expected information gained in Turn 1
-        is the <strong>Shannon entropy</strong> of the pattern distribution:
-      </p>
-    </div>
-
-    <div class="formula-bar">
-      <div>H(P₁) = − Σ<sub>p=1..243</sub> (c<sub>p</sub> / 2315) · log₂(c<sub>p</sub> / 2315)</div>
-      <div class="formula-note">Expected remaining pool: E[|S|] = (1 / 2315) · Σ c<sub>p</sub>²</div>
-    </div>
-
-    <!-- FIG 01: Interactive Partition Visualizer -->
-    <div class="plate">
-      <div class="plate-header">
-        <div class="plate-title"><span class="plate-tag">FIG 01</span> 243-Pattern Shannon Partition Visualizer</div>
-        <div class="chip-row" id="fig1-presets">
-          <button class="chip active" data-word="raise">RAISE</button>
-          <button class="chip" data-word="crate">CRATE</button>
-          <button class="chip" data-word="slate">SLATE</button>
-          <button class="chip" data-word="crane">CRANE</button>
-          <button class="chip" data-word="adieu">ADIEU</button>
-          <button class="chip" data-word="soare">SOARE*</button>
-          <input type="text" id="fig1-input" class="word-input" maxlength="5" placeholder="CUSTOM" aria-label="Custom 5-letter Wordle word">
-          <span id="fig1-val" class="val-status"></span>
-        </div>
-      </div>
-      <div class="plate-body plate-grid-bg">
-        <div class="kpi-strip" id="fig1-kpis"></div>
-        <div class="chart-wrap">
-          <svg id="fig1-svg" class="diagram" viewBox="0 0 920 230"></svg>
-        </div>
-        <div class="tooltip-bar" id="fig1-tooltip">
-          <span>Hover or click any bar above to inspect its exact 5-tile pattern, probability, information gain (−log₂ p), and matching answers.</span>
-        </div>
-      </div>
-      <div class="plate-footer">
-        <span>Each bar is one of the non-empty color patterns sorted largest → smallest. Flatter = higher Shannon entropy.</span>
-        <span id="fig1-footer-note">Computed live across all 2,315 official answers</span>
-      </div>
-    </div>
-
-    <div class="prose prose-col">
-      <p>
-        Notice the subtle split between <strong>1-step entropy</strong> and <strong>full-game average guesses</strong>.
-        <span class="inline-code">SOARE</span> wins 1-step entropy at <strong>5.8860 bits</strong>, yet
-        <span class="inline-code">SALET</span> (5.8346 bits) wins full-game average at <strong>3.4320 guesses</strong>.
-        Why? Because <span class="inline-code">SALET</span>'s surviving buckets are structurally easier to split on Turn 2.
-        Meanwhile, popular human vowel-hunters like <span class="inline-code">ADIEU</span> (5.158 bits, 3.69 avg)
-        pack too many answers into giant "all-gray-consonant" buckets.
-      </p>
-    </div>
-
-    <!-- Opener Leaderboard -->
-    <div class="plate">
-      <div class="plate-header">
-        <div class="plate-title"><span class="plate-tag">TABLE 01</span> Simulated Single-Player Opener Leaderboard</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <div class="btn-group" id="table1-filter">
-            <button class="btn-seg active" data-filter="answers">Answers Only (2,315)</button>
-            <button class="btn-seg" data-filter="all">All Accepted (12,972)</button>
-          </div>
-          <div class="btn-group" id="table1-sort">
-            <button class="btn-seg active" data-sort="avg_guesses">Avg Guesses</button>
-            <button class="btn-seg" data-sort="entropy">Entropy</button>
-            <button class="btn-seg" data-sort="exp_rem">E[|S|]</button>
-          </div>
-        </div>
-      </div>
-      <div class="data-table-wrap" style="border:none; border-radius:0;">
-        <table class="data-table" id="fig1-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Word</th>
-              <th>Type</th>
-              <th class="num">Avg Guesses</th>
-              <th class="num">Entropy (bits)</th>
-              <th class="num">E[|S|]</th>
-              <th class="num">Worst Bucket</th>
-              <th class="num">Patterns</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
+  <section class="spread" id="duos">
+    <div>
+      <h2>Perfect <em>pairs</em>.</h2>
+      <p>Ten distinct letters. Nearly equal solo scores. Why do the clues still overlap?</p>
+      <div class="pairlist">
+        <table>
+          <thead><tr><th>Player 1</th><th>Player 2</th><th>Solo bits</th><th>Joint bits</th></tr></thead>
+          <tbody id="pairs"></tbody>
         </table>
       </div>
-      <div class="plate-footer">
-        <span>Click any row to load its partition into FIG 01 above.</span>
-        <span>Full-game solver: exact greedy-entropy + candidate-hit preference across 2,315 targets.</span>
-      </div>
+    </div>
+    <div>
+      <figure class="paper">
+        <span class="label left">FIG_002</span><span class="label right">[ Mutual information ]</span>
+        <svg viewBox="0 0 540 360" id="venn" role="img" aria-label="Information unique to each word and shared by both"></svg>
+      </figure>
+      <div class="line flat"><button id="compare">Compare with two solo picks</button><button class="solid run" id="playPair">Simulate</button></div>
     </div>
   </section>
-
-  <!-- SECTION 02 -->
-  <section class="section" id="s2">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <h2>Why Naive Multiplayer Fails: Mutual Information</h2>
+  <section id="match">
+    <div class="line flat">
+      <h3>Head to head</h3>
+      <div class="inline"><button id="racePlay">Pause</button><button id="fast">Run 100</button><button id="reset">Reset</button></div>
     </div>
-
-    <div class="prose prose-col">
-      <p>
-        Now suppose <strong>N players</strong> submit opening guesses simultaneously on Turn 1 and pool their feedback.
-        If every player simply picks from the top solo openers — say <span class="inline-code">SOARE</span> and
-        <span class="inline-code">ROATE</span> — they both individually carry ~5.88 bits, so you might hope for
-        11.76 bits (enough to solve every Wordle in one turn!).
-      </p>
-      <p>
-        Instead, <span class="inline-code">SOARE + ROATE</span> yields only <strong>6.978 bits</strong>. They wasted
-        <strong>4.791 bits</strong> on <strong>mutual information</strong> — asking the same questions about the same
-        letters (<span class="inline-code">O, A, R, E</span>). For N simultaneous players, the true joint information is:
-      </p>
-    </div>
-
-    <div class="formula-bar">
-      <div>H(P₁, …, P<sub>N</sub>) = Σ<sub>i</sub> H(P<sub>i</sub>) − C(P₁; …; P<sub>N</sub>)</div>
-      <div class="formula-note">Pairwise redundancy: I(P<sub>i</sub>; P<sub>j</sub>) = H(P<sub>i</sub>) + H(P<sub>j</sub>) − H(P<sub>i</sub>, P<sub>j</sub>)</div>
-    </div>
-
-    <!-- FIG 02: N-Player Strategy Comparison + Mutual Information Matrix -->
-    <div class="plate">
-      <div class="plate-header">
-        <div class="plate-title"><span class="plate-tag">FIG 02</span> Simultaneous Strategy Explorer &amp; Mutual Information Matrix</div>
-        <div class="btn-group" id="fig2-n-select">
-          <button class="btn-seg active" data-n="2">N = 2</button>
-          <button class="btn-seg" data-n="3">N = 3</button>
-          <button class="btn-seg" data-n="4">N = 4</button>
-          <button class="btn-seg" data-n="5">N = 5</button>
-        </div>
+    <figure class="paper">
+      <span class="label left">FIG_003</span><span class="label right">[ Same secret ]</span>
+      <div id="race"></div>
+      <div id="score" class="micro"></div>
+    </figure>
+  </section>
+  <section class="spread solo" id="s1">
+    <div>
+      <h2>One <em>guess</em>.</h2>
+      <p>One bar per clue pattern. A flatter skyline gives more information. Pick a bar to see the answers.</p>
+      <div class="inline" id="words">
+        <button>RAISE</button><button>CRATE</button><button>ADIEU</button><button>FUZZY</button>
+        <input id="single" placeholder="TYPE…" maxlength="5" spellcheck="false" aria-label="Test another guess" autocomplete="off">
       </div>
-      <div class="plate-body">
-        <div class="compare-grid" id="fig2-cards"></div>
-
-        <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <div class="plate-title" style="font-size:11px;">Pairwise Mutual Information Matrix I(Pᵢ; Pⱼ) — Bits Shared Between Players</div>
-            <div class="btn-group" id="fig2-strat-select">
-              <button class="btn-seg active" data-strat="optimal_answers">Answers Only</button>
-              <button class="btn-seg" data-strat="optimal_all">All Accepted</button>
-              <button class="btn-seg" data-strat="optimal_disjoint">Zero-Overlap</button>
-              <button class="btn-seg" data-strat="naive_top_n">Naive Top-N</button>
-            </div>
-          </div>
-          <div class="mi-grid-wrap">
-            <div id="fig2-mi-table"></div>
-            <div id="fig2-mi-explain" style="flex:1; min-width:240px; font-size:13.5px; color:var(--ink-2);"></div>
-          </div>
-        </div>
-      </div>
-      <div class="plate-footer">
-        <span>Diagonal cells show individual entropy H(Pᵢ); off-diagonal cells show redundant mutual information I(Pᵢ; Pⱼ).</span>
-        <span>Even 0-overlap pairs share >1.3 bits because English letters are statistically coupled.</span>
-      </div>
+      <figure class="paper">
+        <span class="label left">FIG_004</span><span class="label right">[ Feedback patterns ]</span>
+        <svg viewBox="0 0 540 265" id="bars" role="img" aria-label="Feedback patterns sorted by answer count"></svg>
+        <input type="range" id="bucket" min="0" value="0" aria-label="Select a feedback pattern">
+        <div id="inspect"></div>
+      </figure>
+      <div class="line flat"><span id="singleStats" class="micro" role="status"></span><button class="solid run" id="playSolo">Simulate</button></div>
     </div>
-
-    <div class="callout prose-col">
-      <div class="callout-title">Key Insight · Zero Letter Overlap ≠ Zero Mutual Information</div>
-      Look at <span class="inline-code">CLINT + SOARE</span> (N=2 optimal, 10 unique letters, 0 overlap):
-      their individual entropies sum to 10.98 bits, yet their joint entropy is 9.63 bits — a mutual information of
-      <strong>1.35 bits</strong>. Why? Because English words are constrained. If <span class="inline-code">SOARE</span>
-      returns all gray, the secret word almost certainly contains <span class="inline-code">I</span>, <span class="inline-code">U</span>,
-      or <span class="inline-code">Y</span> — so <span class="inline-code">CLINT</span>'s outcome is already partially predicted!
+    <div>
+      <h3>Solo rankings</h3>
+      <div class="line flat">
+        <select id="dictionary" aria-label="Rankings dictionary"><option value="answers">Answers only</option><option value="all">All guesses</option></select>
+        <select id="sort" aria-label="Rank openers by"><option value="entropy">Most bits</option><option value="avg_guesses">Fewest guesses</option><option value="exp_rem">Fewest left</option></select>
+      </div>
+      <table><thead><tr><th>Opener</th><th>Bits</th><th>Avg left</th><th>Guesses</th></tr></thead><tbody id="ranking"></tbody></table>
+      <small>Selected openers · lower guesses are better. Full-game averages use a greedy solver.</small>
     </div>
   </section>
-
-  <!-- SECTION 03 -->
-  <section class="section" id="s3">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2>Scaling to N Simultaneous Players &amp; Diminishing Returns</h2>
+  <section class="spread" id="s2">
+    <div>
+      <h2>More <em>players</em>.</h2>
+      <p>How close can you get to all 11.18 bits in one round?</p>
+      <div class="line flat" id="s3">
+        <select id="teamMode" aria-label="Team strategy"></select>
+        <select id="metric" aria-label="Scaling metric"><option value="joint_entropy">Joint bits</option><option value="exp_rem">Avg left</option><option value="round2_guaranteed_pct">Covered by R2 (%)</option></select>
+      </div>
+      <figure class="paper">
+        <span class="label left">FIG_005</span><span class="label right">[ Team size ]</span>
+        <svg viewBox="0 0 540 320" id="curve" role="img" aria-label="Team scores for one through five players"></svg>
+        <div class="legend micro"><span id="legend"></span><span>Top solo picks</span></div>
+      </figure>
+      <small>Covered by R2: enough players to try every remaining answer in round two.</small>
     </div>
-
-    <div class="prose prose-col">
-      <p>
-        By the <strong>chain rule of entropy</strong>, adding a <em>k</em>-th player contributes only their
-        <em>conditional</em> information given everyone else:
-        <span class="inline-code">H(Pₖ | P₁, …, Pₖ₋₁)</span>. Because entropy is submodular, each added player
-        harvests strictly fewer new bits as the team approaches the <strong>11.177-bit ceiling</strong>.
-      </p>
-      <p>
-        At <strong>N = 3</strong> (<span class="inline-code">CHANG · SPILT · ROBED</span>), the team captures
-        <strong>96.8%</strong> of all information on Turn 1, uniquely identifying 1,684 answers immediately and
-        guaranteeing a Turn-2 win on <strong>96.4%</strong> of games (because 3 players can simultaneously guess
-        up to 3 surviving candidates on Turn 2!). By <strong>N = 4</strong>, the Round-2 win rate hits 99.8–100%.
-      </p>
-    </div>
-
-    <!-- FIG 03: Scaling Curve + Chain-Rule Waterfall -->
-    <div class="plate">
-      <div class="plate-header">
-        <div class="plate-title"><span class="plate-tag">FIG 03</span> Joint Information Scaling &amp; Chain-Rule Marginal Gains</div>
-        <div class="btn-group" id="fig3-metric">
-          <button class="btn-seg active" data-m="entropy">Joint Entropy (bits)</button>
-          <button class="btn-seg" data-m="exp_rem">Expected Pool E[|S|]</button>
-          <button class="btn-seg" data-m="r2">Round-2 Guaranteed (%)</button>
-        </div>
-      </div>
-      <div class="plate-body plate-grid-bg">
-        <div class="chart-wrap">
-          <svg id="fig3-svg" class="diagram" viewBox="0 0 920 290"></svg>
-        </div>
-        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
-          <div class="plate-title" style="font-size:11px; margin-bottom:10px;">
-            Chain-Rule Decomposition for N = 5 Valid Answers (<span class="inline-code">SLACK · BROWN · FUDGE · MYRRH · PIVOT</span>)
-          </div>
-          <svg id="fig3-waterfall" class="diagram" viewBox="0 0 920 110"></svg>
-        </div>
-      </div>
-      <div class="plate-footer">
-        <span>Optimal N-player sets hit 99.87% of the 11.177-bit ceiling by N=5; naive top-N stalls at 9.04 bits (80.9%).</span>
-        <span>Round-2 guaranteed = % of 2,315 answers whose Turn-1 bucket has size ≤ N.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 04 -->
-  <section class="section" id="s4">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <h2>The Overlap Paradox at N = 5</h2>
-    </div>
-
-    <div class="prose prose-col">
-      <p>
-        Intuitively, N simultaneous players should minimize letter overlap — and for <strong>N = 2, 3, and 4</strong>,
-        the exact global optimum indeed has <strong>zero overlap</strong> (10, 15, and 20 unique letters).
-      </p>
-      <p>
-        At <strong>N = 5</strong>, that intuition breaks. Searching all 10 valid 25-letter disjoint Wordle cliques
-        (the famous Matt Parker "Jumble" problem) gives <span class="inline-code">WAQFS · CIMEX · VOZHD · BLUNK · GRYPT</span>
-        at <strong>11.1440 bits</strong> (2,243 unique solves). Yet the unconstrained optimum
-        <span class="inline-code">UPBOW · COMFY · DAVEN · KIGHT · SERAL</span> uses only <strong>22 unique letters</strong>
-        (intentionally repeating <span class="inline-code">O, A, E</span>!) and scores <strong>11.1621 bits</strong> —
-        beating 25 disjoint letters by <strong>+0.0181 bits</strong> and uniquely solving <strong>38 more answers</strong> on Turn 1.
-      </p>
-      <p>
-        Why? Look at the binary presence entropy of rare letters: <span class="inline-code">Q</span> appears in only
-        1.25% of Wordle answers (<strong>0.097 bits</strong>), <span class="inline-code">J</span> in 1.17% (<strong>0.091 bits</strong>),
-        <span class="inline-code">X</span> in 1.60% (<strong>0.118 bits</strong>), and <span class="inline-code">Z</span> in 1.51%
-        (<strong>0.113 bits</strong>). Re-testing <span class="inline-code">E</span>, <span class="inline-code">A</span>, or
-        <span class="inline-code">O</span> in a <em>new positional slot</em> yields more Green-vs-Yellow positional information
-        than testing a rare letter at all.
-      </p>
-    </div>
-
-    <!-- FIG 04: 26-Letter Positional Information Matrix -->
-    <div class="plate">
-      <div class="plate-header">
-        <div class="plate-title"><span class="plate-tag">FIG 04</span> 26-Letter Presence Entropy &amp; Positional Coverage</div>
-        <div class="btn-group" id="fig4-toggle">
-          <button class="btn-seg active" data-mode="n5_ans">N=5 Answers (22 letters · 3 overlaps)</button>
-          <button class="btn-seg" data-mode="n4_ans">N=4 Answers (19 letters · 1 overlap)</button>
-          <button class="btn-seg" data-mode="n5_opt">N=5 All Guesses (22 letters)</button>
-          <button class="btn-seg" data-mode="n5_disj">N=5 Disjoint (25 letters · 0 overlaps)</button>
-        </div>
-      </div>
-      <div class="plate-body">
-        <div id="fig4-summary" style="margin-bottom:14px; font-family:var(--font-mono); font-size:12px; color:var(--ink-2);"></div>
-        <div class="alpha-grid" id="fig4-grid"></div>
-      </div>
-      <div class="plate-footer">
-        <span>Mini-bars inside each letter show frequency across Wordle slots 1–5. Green = covered once, Orange = repeated intentionally, Dim = skipped.</span>
-        <span>H_b(p) = binary entropy of letter presence in the 2,315 answers.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 05 -->
-  <section class="section" id="s5">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <h2>Live N-Player Sandbox &amp; Simultaneous Game Simulator</h2>
-    </div>
-
-    <div class="prose prose-col">
-      <p>
-        Test any custom team of 1 to 5 simultaneous openers below. Every edit recomputes exact joint entropy,
-        expected remaining pool, redundancy, and worst-case collisions across all 2,315 Wordle answers in real time —
-        and lets you run a live simultaneous Turn 1 → Turn 2 game against any hidden answer.
-      </p>
-    </div>
-
-    <!-- FIG 05: Interactive Sandbox -->
-    <div class="plate">
-      <div class="plate-header">
-        <div class="plate-title"><span class="plate-tag">FIG 05</span> Live N-Player Evaluator &amp; Simulator</div>
-        <div class="btn-group" id="fig5-n">
-          <button class="btn-seg" data-n="1">N=1</button>
-          <button class="btn-seg" data-n="2">N=2</button>
-          <button class="btn-seg active" data-n="3">N=3</button>
-          <button class="btn-seg" data-n="4">N=4</button>
-          <button class="btn-seg" data-n="5">N=5</button>
-        </div>
-      </div>
-      <div class="plate-body">
-        <div class="chip-row" style="margin-bottom:10px;" id="fig5-presets">
-          <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-3); text-transform:uppercase;">Load preset:</span>
-          <button class="chip accent" data-preset="optimal_answers">Valid Answers</button>
-          <button class="chip" data-preset="optimal_all">All Accepted</button>
-          <button class="chip" data-preset="optimal_disjoint">Zero-Overlap</button>
-          <button class="chip" data-preset="naive_top_n">Naive Top-N</button>
-        </div>
-
-        <div class="chip-row" style="margin-bottom:14px;" id="fig5-duos">
-          <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-3); text-transform:uppercase;">Balanced 2P Duos (equal solo):</span>
-          <button class="chip" data-duo="coast,liner">COAST · LINER</button>
-          <button class="chip" data-duo="curse,talon">CURSE · TALON</button>
-          <button class="chip" data-duo="snail,truce">SNAIL · TRUCE</button>
-          <button class="chip" data-duo="carol,suite">CAROL · SUITE</button>
-          <button class="chip" data-duo="spire,talon">SPIRE · TALON</button>
-          <button class="chip" data-duo="cairn,slope">CAIRN · SLOPE</button>
-          <button class="chip" data-duo="scone,tapir">SCONE · TAPIR</button>
-          <button class="chip" data-duo="coral,heist">CORAL · HEIST</button>
-        </div>
-
-        <div class="sandbox-inputs" id="fig5-inputs"></div>
-
-        <div class="kpi-strip" id="fig5-kpis"></div>
-
-        <div id="fig5-worst" style="font-family:var(--font-mono); font-size:12px; color:var(--ink-2); margin-bottom:14px;"></div>
-
-        <!-- Live Simultaneous Game Replay -->
-        <div class="sim-board">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div class="plate-title" style="font-size:11px;">Live Simultaneous Round 1 Simulation</div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <label style="font-family:var(--font-mono); font-size:11px; color:var(--ink-2);">SECRET:</label>
-              <input type="text" id="fig5-secret" class="word-input" maxlength="5" value="WATCH" style="width:86px;">
-              <button class="action-btn secondary" id="fig5-rand">Random Answer</button>
-              <button class="action-btn" id="fig5-hardest">Load Worst Collision</button>
-            </div>
-          </div>
-
-          <div class="sim-rows" id="fig5-sim-rows"></div>
-          <div id="fig5-survivors" style="font-family:var(--font-mono); font-size:12px;"></div>
-        </div>
-      </div>
-      <div class="plate-footer">
-        <span>All calculations run live in-browser across the 2,315 official Wordle answers.</span>
-        <span>Tip: try swapping a repeated vowel or testing your favorite human openers.</span>
-      </div>
+    <div id="s4">
+      <div class="line flat"><h3>Team sheet</h3><div id="size" class="options" role="group" aria-label="Team size"></div></div>
+      <div id="gains"></div>
+      <div id="teamStats" class="micro"></div>
+      <div id="alphabet"></div>
+      <small>Letter frequency by position · blue marks a hit, stripes a repeat.</small>
+      <div class="line flat"><details><summary>Shared bits</summary><div id="matrix"></div></details><button class="solid run" id="playTeam">Simulate</button></div>
     </div>
   </section>
 </main>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+<footer>
+  <details>
+    <summary>Data &amp; method</summary>
+    <p>2,315 equally likely <a href="https://gist.github.com/cfreshman/a03ef2cba789d8cf00c08f767e0fad7b">original answers</a> and 10,657 <a href="https://gist.github.com/cfreshman/cdcdf777450c5b5301e439061d29694c">other guesses</a>. Not the current NYT list.</p>
+    <p>Bits = −Σ p log₂ p, where p is the fraction of answers giving each feedback pattern. Joint scores use all players’ patterns together. Even distinct letters can rule out the same answers. Shared bits = sum of solo scores − joint score.</p>
+    <p>Scores are exact; team sets are search results, not proven optima. Head-to-head wins go to the pair that solves in fewer rounds.</p>
+    <p>The live solver picks distinct remaining answers for up to six rounds. Clues arrive one row at a time, but everyone locks in before each round. Solo rankings use a separate greedy entropy solver with a bonus for possible answers.</p>
+  </details>
+  <a href="https://github.com/ealmloff/wordle">Source ↗</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
 </body>
 </html>
