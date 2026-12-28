@@ -1,0 +1,2121 @@
+{
+  "meta": {
+    "num_answers": 2315,
+    "num_guesses": 12972,
+    "max_entropy": 11.1768
+  },
+  "letter_stats": [
+    {
+      "letter": "a",
+      "word_count": 909,
+      "word_pct": 39.27,
+      "binary_entropy": 0.9665,
+      "pos": [
+        141,
+        304,
+        307,
+        163,
+        64
+      ]
+    },
+    {
+      "letter": "b",
+      "word_count": 267,
+      "word_pct": 11.53,
+      "binary_entropy": 0.5158,
+      "pos": [
+        173,
+        16,
+        57,
+        24,
+        11
+      ]
+    },
+    {
+      "letter": "c",
+      "word_count": 448,
+      "word_pct": 19.35,
+      "binary_entropy": 0.7088,
+      "pos": [
+        198,
+        40,
+        56,
+        152,
+        31
+      ]
+    },
+    {
+      "letter": "d",
+      "word_count": 370,
+      "word_pct": 15.98,
+      "binary_entropy": 0.6339,
+      "pos": [
+        111,
+        20,
+        75,
+        69,
+        118
+      ]
+    },
+    {
+      "letter": "e",
+      "word_count": 1056,
+      "word_pct": 45.62,
+      "binary_entropy": 0.9944,
+      "pos": [
+        72,
+        242,
+        177,
+        318,
+        424
+      ]
+    },
+    {
+      "letter": "f",
+      "word_count": 207,
+      "word_pct": 8.94,
+      "binary_entropy": 0.4345,
+      "pos": [
+        136,
+        8,
+        25,
+        35,
+        26
+      ]
+    },
+    {
+      "letter": "g",
+      "word_count": 300,
+      "word_pct": 12.96,
+      "binary_entropy": 0.5563,
+      "pos": [
+        115,
+        12,
+        67,
+        76,
+        41
+      ]
+    },
+    {
+      "letter": "h",
+      "word_count": 379,
+      "word_pct": 16.37,
+      "binary_entropy": 0.6431,
+      "pos": [
+        69,
+        144,
+        9,
+        28,
+        139
+      ]
+    },
+    {
+      "letter": "i",
+      "word_count": 647,
+      "word_pct": 27.95,
+      "binary_entropy": 0.8547,
+      "pos": [
+        34,
+        202,
+        266,
+        158,
+        11
+      ]
+    },
+    {
+      "letter": "j",
+      "word_count": 27,
+      "word_pct": 1.17,
+      "binary_entropy": 0.0916,
+      "pos": [
+        20,
+        2,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "letter": "k",
+      "word_count": 202,
+      "word_pct": 8.73,
+      "binary_entropy": 0.4272,
+      "pos": [
+        20,
+        10,
+        12,
+        55,
+        113
+      ]
+    },
+    {
+      "letter": "l",
+      "word_count": 648,
+      "word_pct": 27.99,
+      "binary_entropy": 0.8553,
+      "pos": [
+        88,
+        201,
+        112,
+        162,
+        156
+      ]
+    },
+    {
+      "letter": "m",
+      "word_count": 298,
+      "word_pct": 12.87,
+      "binary_entropy": 0.5539,
+      "pos": [
+        107,
+        38,
+        61,
+        68,
+        42
+      ]
+    },
+    {
+      "letter": "n",
+      "word_count": 550,
+      "word_pct": 23.76,
+      "binary_entropy": 0.791,
+      "pos": [
+        37,
+        87,
+        139,
+        182,
+        130
+      ]
+    },
+    {
+      "letter": "o",
+      "word_count": 673,
+      "word_pct": 29.07,
+      "binary_entropy": 0.8696,
+      "pos": [
+        41,
+        279,
+        244,
+        132,
+        58
+      ]
+    },
+    {
+      "letter": "p",
+      "word_count": 346,
+      "word_pct": 14.95,
+      "binary_entropy": 0.6085,
+      "pos": [
+        142,
+        61,
+        58,
+        50,
+        56
+      ]
+    },
+    {
+      "letter": "q",
+      "word_count": 29,
+      "word_pct": 1.25,
+      "binary_entropy": 0.0971,
+      "pos": [
+        23,
+        5,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "letter": "r",
+      "word_count": 837,
+      "word_pct": 36.16,
+      "binary_entropy": 0.944,
+      "pos": [
+        105,
+        267,
+        163,
+        152,
+        212
+      ]
+    },
+    {
+      "letter": "s",
+      "word_count": 618,
+      "word_pct": 26.7,
+      "binary_entropy": 0.8371,
+      "pos": [
+        366,
+        16,
+        80,
+        171,
+        36
+      ]
+    },
+    {
+      "letter": "t",
+      "word_count": 667,
+      "word_pct": 28.81,
+      "binary_entropy": 0.8663,
+      "pos": [
+        149,
+        77,
+        111,
+        139,
+        253
+      ]
+    },
+    {
+      "letter": "u",
+      "word_count": 457,
+      "word_pct": 19.74,
+      "binary_entropy": 0.7167,
+      "pos": [
+        33,
+        186,
+        165,
+        82,
+        1
+      ]
+    },
+    {
+      "letter": "v",
+      "word_count": 149,
+      "word_pct": 6.44,
+      "binary_entropy": 0.3445,
+      "pos": [
+        43,
+        15,
+        49,
+        46,
+        0
+      ]
+    },
+    {
+      "letter": "w",
+      "word_count": 194,
+      "word_pct": 8.38,
+      "binary_entropy": 0.4154,
+      "pos": [
+        83,
+        44,
+        26,
+        25,
+        17
+      ]
+    },
+    {
+      "letter": "x",
+      "word_count": 37,
+      "word_pct": 1.6,
+      "binary_entropy": 0.1182,
+      "pos": [
+        0,
+        14,
+        12,
+        3,
+        8
+      ]
+    },
+    {
+      "letter": "y",
+      "word_count": 417,
+      "word_pct": 18.01,
+      "binary_entropy": 0.6804,
+      "pos": [
+        6,
+        23,
+        29,
+        3,
+        364
+      ]
+    },
+    {
+      "letter": "z",
+      "word_count": 35,
+      "word_pct": 1.51,
+      "binary_entropy": 0.1131,
+      "pos": [
+        3,
+        2,
+        11,
+        20,
+        4
+      ]
+    }
+  ],
+  "single_words": [
+    {
+      "word": "salet",
+      "entropy": 5.83458,
+      "exp_rem": 71.272,
+      "max_bucket": 221,
+      "num_buckets": 148,
+      "unique_solves": 34,
+      "is_answer": false,
+      "avg_guesses": 3.432,
+      "dist": [
+        0,
+        79,
+        1208,
+        979,
+        47,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "crate",
+      "entropy": 5.83487,
+      "exp_rem": 72.9,
+      "max_bucket": 246,
+      "num_buckets": 148,
+      "unique_solves": 30,
+      "is_answer": true,
+      "avg_guesses": 3.4333,
+      "dist": [
+        1,
+        84,
+        1199,
+        973,
+        58,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "trace",
+      "entropy": 5.83055,
+      "exp_rem": 74.02,
+      "max_bucket": 246,
+      "num_buckets": 150,
+      "unique_solves": 32,
+      "is_answer": true,
+      "avg_guesses": 3.4346,
+      "dist": [
+        1,
+        75,
+        1214,
+        967,
+        58,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "reast",
+      "entropy": 5.86546,
+      "exp_rem": 71.765,
+      "max_bucket": 227,
+      "num_buckets": 147,
+      "unique_solves": 29,
+      "is_answer": false,
+      "avg_guesses": 3.4363,
+      "dist": [
+        0,
+        69,
+        1223,
+        967,
+        56,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "slate",
+      "entropy": 5.85578,
+      "exp_rem": 71.573,
+      "max_bucket": 221,
+      "num_buckets": 147,
+      "unique_solves": 29,
+      "is_answer": true,
+      "avg_guesses": 3.4384,
+      "dist": [
+        1,
+        67,
+        1219,
+        975,
+        50,
+        3,
+        0
+      ]
+    },
+    {
+      "word": "crane",
+      "entropy": 5.74278,
+      "exp_rem": 78.742,
+      "max_bucket": 263,
+      "num_buckets": 142,
+      "unique_solves": 29,
+      "is_answer": true,
+      "avg_guesses": 3.4389,
+      "dist": [
+        1,
+        71,
+        1212,
+        974,
+        56,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "slane",
+      "entropy": 5.77018,
+      "exp_rem": 73.986,
+      "max_bucket": 225,
+      "num_buckets": 133,
+      "unique_solves": 25,
+      "is_answer": false,
+      "avg_guesses": 3.4389,
+      "dist": [
+        0,
+        66,
+        1226,
+        966,
+        55,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "carte",
+      "entropy": 5.79456,
+      "exp_rem": 73.516,
+      "max_bucket": 246,
+      "num_buckets": 146,
+      "unique_solves": 30,
+      "is_answer": false,
+      "avg_guesses": 3.4402,
+      "dist": [
+        0,
+        82,
+        1184,
+        998,
+        50,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "carle",
+      "entropy": 5.77048,
+      "exp_rem": 74.68,
+      "max_bucket": 249,
+      "num_buckets": 144,
+      "unique_solves": 37,
+      "is_answer": false,
+      "avg_guesses": 3.4419,
+      "dist": [
+        0,
+        71,
+        1197,
+        1003,
+        41,
+        3,
+        0
+      ]
+    },
+    {
+      "word": "caret",
+      "entropy": 5.77671,
+      "exp_rem": 75.6,
+      "max_bucket": 246,
+      "num_buckets": 145,
+      "unique_solves": 28,
+      "is_answer": false,
+      "avg_guesses": 3.4484,
+      "dist": [
+        0,
+        75,
+        1186,
+        996,
+        57,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "carse",
+      "entropy": 5.76536,
+      "exp_rem": 74.832,
+      "max_bucket": 237,
+      "num_buckets": 139,
+      "unique_solves": 26,
+      "is_answer": false,
+      "avg_guesses": 3.4488,
+      "dist": [
+        0,
+        60,
+        1198,
+        1016,
+        40,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "snare",
+      "entropy": 5.77009,
+      "exp_rem": 71.098,
+      "max_bucket": 219,
+      "num_buckets": 132,
+      "unique_solves": 32,
+      "is_answer": true,
+      "avg_guesses": 3.4531,
+      "dist": [
+        1,
+        57,
+        1202,
+        1003,
+        51,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "stare",
+      "entropy": 5.80728,
+      "exp_rem": 71.295,
+      "max_bucket": 227,
+      "num_buckets": 133,
+      "unique_solves": 23,
+      "is_answer": true,
+      "avg_guesses": 3.4553,
+      "dist": [
+        1,
+        48,
+        1227,
+        975,
+        63,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "soare",
+      "entropy": 5.88596,
+      "exp_rem": 62.301,
+      "max_bucket": 183,
+      "num_buckets": 127,
+      "unique_solves": 22,
+      "is_answer": false,
+      "avg_guesses": 3.4635,
+      "dist": [
+        0,
+        46,
+        1216,
+        988,
+        64,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "saner",
+      "entropy": 5.73371,
+      "exp_rem": 70.126,
+      "max_bucket": 219,
+      "num_buckets": 132,
+      "unique_solves": 33,
+      "is_answer": true,
+      "avg_guesses": 3.4648,
+      "dist": [
+        1,
+        68,
+        1150,
+        1048,
+        46,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "tares",
+      "entropy": 5.74255,
+      "exp_rem": 71.543,
+      "max_bucket": 227,
+      "num_buckets": 128,
+      "unique_solves": 26,
+      "is_answer": false,
+      "avg_guesses": 3.4652,
+      "dist": [
+        0,
+        54,
+        1186,
+        1019,
+        56,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "roate",
+      "entropy": 5.88278,
+      "exp_rem": 60.425,
+      "max_bucket": 195,
+      "num_buckets": 126,
+      "unique_solves": 23,
+      "is_answer": false,
+      "avg_guesses": 3.4665,
+      "dist": [
+        0,
+        54,
+        1172,
+        1044,
+        45,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "raine",
+      "entropy": 5.78671,
+      "exp_rem": 67.056,
+      "max_bucket": 195,
+      "num_buckets": 129,
+      "unique_solves": 27,
+      "is_answer": false,
+      "avg_guesses": 3.4674,
+      "dist": [
+        0,
+        57,
+        1175,
+        1027,
+        56,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "raile",
+      "entropy": 5.86571,
+      "exp_rem": 61.331,
+      "max_bucket": 173,
+      "num_buckets": 128,
+      "unique_solves": 22,
+      "is_answer": false,
+      "avg_guesses": 3.4678,
+      "dist": [
+        0,
+        50,
+        1178,
+        1041,
+        46,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "strae",
+      "entropy": 5.76728,
+      "exp_rem": 71.846,
+      "max_bucket": 227,
+      "num_buckets": 125,
+      "unique_solves": 16,
+      "is_answer": false,
+      "avg_guesses": 3.4683,
+      "dist": [
+        0,
+        54,
+        1186,
+        1013,
+        61,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "artel",
+      "entropy": 5.76829,
+      "exp_rem": 67.496,
+      "max_bucket": 196,
+      "num_buckets": 128,
+      "unique_solves": 27,
+      "is_answer": false,
+      "avg_guesses": 3.47,
+      "dist": [
+        0,
+        62,
+        1158,
+        1040,
+        55,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "raise",
+      "entropy": 5.87791,
+      "exp_rem": 61.001,
+      "max_bucket": 168,
+      "num_buckets": 132,
+      "unique_solves": 28,
+      "is_answer": true,
+      "avg_guesses": 3.4708,
+      "dist": [
+        1,
+        57,
+        1175,
+        1017,
+        63,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "arose",
+      "entropy": 5.7678,
+      "exp_rem": 66.021,
+      "max_bucket": 183,
+      "num_buckets": 121,
+      "unique_solves": 23,
+      "is_answer": true,
+      "avg_guesses": 3.4734,
+      "dist": [
+        1,
+        44,
+        1187,
+        1024,
+        59,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "alter",
+      "entropy": 5.71317,
+      "exp_rem": 69.992,
+      "max_bucket": 196,
+      "num_buckets": 128,
+      "unique_solves": 25,
+      "is_answer": true,
+      "avg_guesses": 3.4743,
+      "dist": [
+        1,
+        61,
+        1145,
+        1057,
+        49,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "ariel",
+      "entropy": 5.77517,
+      "exp_rem": 65.288,
+      "max_bucket": 173,
+      "num_buckets": 125,
+      "unique_solves": 21,
+      "is_answer": false,
+      "avg_guesses": 3.4769,
+      "dist": [
+        0,
+        55,
+        1161,
+        1039,
+        60,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "orate",
+      "entropy": 5.81716,
+      "exp_rem": 63.891,
+      "max_bucket": 195,
+      "num_buckets": 127,
+      "unique_solves": 28,
+      "is_answer": false,
+      "avg_guesses": 3.4786,
+      "dist": [
+        0,
+        63,
+        1135,
+        1063,
+        54,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "taler",
+      "entropy": 5.77061,
+      "exp_rem": 67.737,
+      "max_bucket": 196,
+      "num_buckets": 134,
+      "unique_solves": 24,
+      "is_answer": false,
+      "avg_guesses": 3.4795,
+      "dist": [
+        0,
+        67,
+        1123,
+        1075,
+        48,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "alert",
+      "entropy": 5.74584,
+      "exp_rem": 71.599,
+      "max_bucket": 196,
+      "num_buckets": 131,
+      "unique_solves": 25,
+      "is_answer": true,
+      "avg_guesses": 3.4795,
+      "dist": [
+        1,
+        60,
+        1140,
+        1058,
+        54,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "irate",
+      "entropy": 5.8314,
+      "exp_rem": 63.779,
+      "max_bucket": 194,
+      "num_buckets": 124,
+      "unique_solves": 14,
+      "is_answer": true,
+      "avg_guesses": 3.4799,
+      "dist": [
+        1,
+        55,
+        1155,
+        1041,
+        62,
+        1,
+        0
+      ]
+    },
+    {
+      "word": "arise",
+      "entropy": 5.82094,
+      "exp_rem": 63.726,
+      "max_bucket": 168,
+      "num_buckets": 123,
+      "unique_solves": 26,
+      "is_answer": true,
+      "avg_guesses": 3.4868,
+      "dist": [
+        1,
+        48,
+        1168,
+        1022,
+        73,
+        3,
+        0
+      ]
+    },
+    {
+      "word": "later",
+      "entropy": 5.70609,
+      "exp_rem": 70.223,
+      "max_bucket": 196,
+      "num_buckets": 134,
+      "unique_solves": 34,
+      "is_answer": true,
+      "avg_guesses": 3.4881,
+      "dist": [
+        1,
+        67,
+        1103,
+        1091,
+        51,
+        2,
+        0
+      ]
+    },
+    {
+      "word": "lares",
+      "entropy": 5.629,
+      "exp_rem": 71.745,
+      "max_bucket": 205,
+      "num_buckets": 118,
+      "unique_solves": 22,
+      "is_answer": false,
+      "avg_guesses": 3.4968,
+      "dist": [
+        0,
+        54,
+        1118,
+        1082,
+        61,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "adieu",
+      "entropy": 4.87883,
+      "exp_rem": 123.695,
+      "max_bucket": 284,
+      "num_buckets": 80,
+      "unique_solves": 16,
+      "is_answer": false,
+      "avg_guesses": 3.6242,
+      "dist": [
+        0,
+        36,
+        909,
+        1259,
+        111,
+        0,
+        0
+      ]
+    },
+    {
+      "word": "audio",
+      "entropy": 4.58964,
+      "exp_rem": 183.713,
+      "max_bucket": 435,
+      "num_buckets": 89,
+      "unique_solves": 22,
+      "is_answer": true,
+      "avg_guesses": 3.6449,
+      "dist": [
+        1,
+        42,
+        904,
+        1204,
+        159,
+        5,
+        0
+      ]
+    },
+    {
+      "word": "ouija",
+      "entropy": 3.91139,
+      "exp_rem": 245.918,
+      "max_bucket": 532,
+      "num_buckets": 58,
+      "unique_solves": 16,
+      "is_answer": false,
+      "avg_guesses": 3.822,
+      "dist": [
+        0,
+        35,
+        634,
+        1360,
+        280,
+        6,
+        0
+      ]
+    },
+    {
+      "word": "fuzzy",
+      "entropy": 2.30573,
+      "exp_rem": 855.681,
+      "max_bucket": 1352,
+      "num_buckets": 34,
+      "unique_solves": 12,
+      "is_answer": true,
+      "avg_guesses": 3.9749,
+      "dist": [
+        1,
+        19,
+        408,
+        1502,
+        379,
+        6,
+        0
+      ]
+    },
+    {
+      "word": "xylyl",
+      "entropy": 2.192,
+      "exp_rem": 856.503,
+      "max_bucket": 1334,
+      "num_buckets": 28,
+      "unique_solves": 6,
+      "is_answer": false,
+      "avg_guesses": 4.0065,
+      "dist": [
+        0,
+        16,
+        362,
+        1535,
+        395,
+        7,
+        0
+      ]
+    },
+    {
+      "word": "jazzy",
+      "entropy": 2.30908,
+      "exp_rem": 701.817,
+      "max_bucket": 1111,
+      "num_buckets": 31,
+      "unique_solves": 9,
+      "is_answer": true,
+      "avg_guesses": 4.0302,
+      "dist": [
+        1,
+        18,
+        319,
+        1553,
+        420,
+        4,
+        0
+      ]
+    },
+    {
+      "word": "qajaq",
+      "entropy": 1.89184,
+      "exp_rem": 925.107,
+      "max_bucket": 1369,
+      "num_buckets": 18,
+      "unique_solves": 3,
+      "is_answer": false,
+      "avg_guesses": 4.1188,
+      "dist": [
+        0,
+        8,
+        277,
+        1482,
+        528,
+        20,
+        0
+      ]
+    }
+  ],
+  "n1_best_entropy": {
+    "label": "Best 1-Step Entropy (N=1)",
+    "words": [
+      "soare"
+    ],
+    "joint_entropy": 5.88596,
+    "sum_entropy": 5.88596,
+    "redundancy": 0.0,
+    "exp_rem": 62.30108,
+    "max_bucket": 183,
+    "num_buckets": 127,
+    "unique_solves": 22,
+    "unique_solve_pct": 0.95032,
+    "round2_guaranteed": 22,
+    "round2_guaranteed_pct": 0.95032,
+    "unique_letters": 5,
+    "letter_overlap": 0,
+    "avg_rounds": 3.59309,
+    "marginal_gains": [
+      5.88596
+    ],
+    "pairwise_mi": [
+      [
+        5.88596
+      ]
+    ],
+    "worst_bucket_examples": [
+      "biddy",
+      "billy",
+      "bitty",
+      "blimp",
+      "blind",
+      "blink",
+      "blitz",
+      "bluff",
+      "blunt",
+      "buddy"
+    ]
+  },
+  "n1_best_avg": {
+    "label": "Best Full-Game Opener (N=1)",
+    "words": [
+      "salet"
+    ],
+    "joint_entropy": 5.83458,
+    "sum_entropy": 5.83458,
+    "redundancy": 0.0,
+    "exp_rem": 71.27214,
+    "max_bucket": 221,
+    "num_buckets": 148,
+    "unique_solves": 34,
+    "unique_solve_pct": 1.46868,
+    "round2_guaranteed": 34,
+    "round2_guaranteed_pct": 1.46868,
+    "unique_letters": 5,
+    "letter_overlap": 0,
+    "avg_rounds": 3.55464,
+    "marginal_gains": [
+      5.83458
+    ],
+    "pairwise_mi": [
+      [
+        5.83458
+      ]
+    ],
+    "worst_bucket_examples": [
+      "biddy",
+      "bingo",
+      "birch",
+      "bobby",
+      "bongo",
+      "booby",
+      "boozy",
+      "bough",
+      "bound",
+      "brick"
+    ]
+  },
+  "multiplayer": [
+    {
+      "N": 2,
+      "optimal_all": {
+        "label": "Optimal (All Valid Guesses)",
+        "words": [
+          "clint",
+          "soare"
+        ],
+        "joint_entropy": 9.63291,
+        "sum_entropy": 10.98269,
+        "redundancy": 1.34978,
+        "exp_rem": 4.36933,
+        "max_bucket": 25,
+        "num_buckets": 1104,
+        "unique_solves": 642,
+        "unique_solve_pct": 27.73218,
+        "round2_guaranteed": 1042,
+        "round2_guaranteed_pct": 45.0108,
+        "unique_letters": 10,
+        "letter_overlap": 0,
+        "avg_rounds": 2.34903,
+        "marginal_gains": [
+          5.09673,
+          4.53618
+        ],
+        "pairwise_mi": [
+          [
+            5.09673,
+            1.34978
+          ],
+          [
+            1.34978,
+            5.88596
+          ]
+        ],
+        "worst_bucket_examples": [
+          "amber",
+          "baker",
+          "bread",
+          "break",
+          "debar",
+          "dread",
+          "dream",
+          "eager",
+          "freak",
+          "gamer"
+        ]
+      },
+      "optimal_disjoint": {
+        "label": "Optimal (Zero Letter Overlap)",
+        "words": [
+          "clint",
+          "soare"
+        ],
+        "joint_entropy": 9.63291,
+        "sum_entropy": 10.98269,
+        "redundancy": 1.34978,
+        "exp_rem": 4.36933,
+        "max_bucket": 25,
+        "num_buckets": 1104,
+        "unique_solves": 642,
+        "unique_solve_pct": 27.73218,
+        "round2_guaranteed": 1042,
+        "round2_guaranteed_pct": 45.0108,
+        "unique_letters": 10,
+        "letter_overlap": 0,
+        "avg_rounds": 2.34903,
+        "marginal_gains": [
+          5.09673,
+          4.53618
+        ],
+        "pairwise_mi": [
+          [
+            5.09673,
+            1.34978
+          ],
+          [
+            1.34978,
+            5.88596
+          ]
+        ],
+        "worst_bucket_examples": [
+          "amber",
+          "baker",
+          "bread",
+          "break",
+          "debar",
+          "dread",
+          "dream",
+          "eager",
+          "freak",
+          "gamer"
+        ]
+      },
+      "optimal_answers": {
+        "label": "Optimal (Answers Only)",
+        "words": [
+          "salon",
+          "trice"
+        ],
+        "joint_entropy": 9.58436,
+        "sum_entropy": 10.9666,
+        "redundancy": 1.38224,
+        "exp_rem": 4.36328,
+        "max_bucket": 23,
+        "num_buckets": 1065,
+        "unique_solves": 601,
+        "unique_solve_pct": 25.96112,
+        "round2_guaranteed": 1009,
+        "round2_guaranteed_pct": 43.58531,
+        "unique_letters": 10,
+        "letter_overlap": 0,
+        "avg_rounds": 2.36069,
+        "marginal_gains": [
+          5.33236,
+          4.252
+        ],
+        "pairwise_mi": [
+          [
+            5.33236,
+            1.38224
+          ],
+          [
+            1.38224,
+            5.63424
+          ]
+        ],
+        "worst_bucket_examples": [
+          "berry",
+          "buyer",
+          "defer",
+          "demur",
+          "derby",
+          "ember",
+          "every",
+          "femur",
+          "ferry",
+          "fever"
+        ]
+      },
+      "naive_top_n": {
+        "label": "Naive Top-N Single Openers",
+        "words": [
+          "soare",
+          "roate"
+        ],
+        "joint_entropy": 6.9779,
+        "sum_entropy": 11.76874,
+        "redundancy": 4.79084,
+        "exp_rem": 32.3987,
+        "max_bucket": 130,
+        "num_buckets": 272,
+        "unique_solves": 78,
+        "unique_solve_pct": 3.36933,
+        "round2_guaranteed": 140,
+        "round2_guaranteed_pct": 6.04752,
+        "unique_letters": 6,
+        "letter_overlap": 4,
+        "avg_rounds": 2.97408,
+        "marginal_gains": [
+          5.88596,
+          1.09194
+        ],
+        "pairwise_mi": [
+          [
+            5.88596,
+            4.79084
+          ],
+          [
+            4.79084,
+            5.88278
+          ]
+        ],
+        "worst_bucket_examples": [
+          "biddy",
+          "billy",
+          "blimp",
+          "blind",
+          "blink",
+          "bluff",
+          "buddy",
+          "buggy",
+          "build",
+          "bulky"
+        ]
+      }
+    },
+    {
+      "N": 3,
+      "optimal_all": {
+        "label": "Optimal (All Valid Guesses)",
+        "words": [
+          "chang",
+          "spilt",
+          "robed"
+        ],
+        "joint_entropy": 10.82222,
+        "sum_entropy": 14.42415,
+        "redundancy": 3.60193,
+        "exp_rem": 1.43715,
+        "max_bucket": 7,
+        "num_buckets": 1951,
+        "unique_solves": 1684,
+        "unique_solve_pct": 72.74298,
+        "round2_guaranteed": 2232,
+        "round2_guaranteed_pct": 96.41469,
+        "unique_letters": 15,
+        "letter_overlap": 0,
+        "avg_rounds": 2.0121,
+        "marginal_gains": [
+          4.47408,
+          4.12955,
+          2.21858
+        ],
+        "pairwise_mi": [
+          [
+            4.47408,
+            0.88542,
+            0.80059
+          ],
+          [
+            0.88542,
+            5.01498,
+            0.94951
+          ],
+          [
+            0.80059,
+            0.94951,
+            4.93509
+          ]
+        ],
+        "worst_bucket_examples": [
+          "every",
+          "femur",
+          "ferry",
+          "jerky",
+          "merry",
+          "query",
+          "verve"
+        ]
+      },
+      "optimal_disjoint": {
+        "label": "Optimal (Zero Letter Overlap)",
+        "words": [
+          "chang",
+          "spilt",
+          "robed"
+        ],
+        "joint_entropy": 10.82222,
+        "sum_entropy": 14.42415,
+        "redundancy": 3.60193,
+        "exp_rem": 1.43715,
+        "max_bucket": 7,
+        "num_buckets": 1951,
+        "unique_solves": 1684,
+        "unique_solve_pct": 72.74298,
+        "round2_guaranteed": 2232,
+        "round2_guaranteed_pct": 96.41469,
+        "unique_letters": 15,
+        "letter_overlap": 0,
+        "avg_rounds": 2.0121,
+        "marginal_gains": [
+          4.47408,
+          4.12955,
+          2.21858
+        ],
+        "pairwise_mi": [
+          [
+            4.47408,
+            0.88542,
+            0.80059
+          ],
+          [
+            0.88542,
+            5.01498,
+            0.94951
+          ],
+          [
+            0.80059,
+            0.94951,
+            4.93509
+          ]
+        ],
+        "worst_bucket_examples": [
+          "every",
+          "femur",
+          "ferry",
+          "jerky",
+          "merry",
+          "query",
+          "verve"
+        ]
+      },
+      "optimal_answers": {
+        "label": "Optimal (Answers Only)",
+        "words": [
+          "crane",
+          "dough",
+          "spilt"
+        ],
+        "joint_entropy": 10.76862,
+        "sum_entropy": 14.93302,
+        "redundancy": 4.1644,
+        "exp_rem": 1.54773,
+        "max_bucket": 9,
+        "num_buckets": 1912,
+        "unique_solves": 1639,
+        "unique_solve_pct": 70.79914,
+        "round2_guaranteed": 2172,
+        "round2_guaranteed_pct": 93.82289,
+        "unique_letters": 15,
+        "letter_overlap": 0,
+        "avg_rounds": 2.02246,
+        "marginal_gains": [
+          5.74278,
+          3.07262,
+          1.95322
+        ],
+        "pairwise_mi": [
+          [
+            5.74278,
+            1.10264,
+            1.23917
+          ],
+          [
+            1.10264,
+            4.17526,
+            0.7756
+          ],
+          [
+            1.23917,
+            0.7756,
+            5.01498
+          ]
+        ],
+        "worst_bucket_examples": [
+          "berry",
+          "ember",
+          "every",
+          "ferry",
+          "fever",
+          "fewer",
+          "jerky",
+          "merry",
+          "refer"
+        ]
+      },
+      "naive_top_n": {
+        "label": "Naive Top-N Single Openers",
+        "words": [
+          "soare",
+          "roate",
+          "raise"
+        ],
+        "joint_entropy": 8.00842,
+        "sum_entropy": 17.64665,
+        "redundancy": 9.63823,
+        "exp_rem": 15.13909,
+        "max_bucket": 54,
+        "num_buckets": 486,
+        "unique_solves": 186,
+        "unique_solve_pct": 8.03456,
+        "round2_guaranteed": 472,
+        "round2_guaranteed_pct": 20.38877,
+        "unique_letters": 7,
+        "letter_overlap": 8,
+        "avg_rounds": 2.6013,
+        "marginal_gains": [
+          5.88596,
+          1.09194,
+          1.03052
+        ],
+        "pairwise_mi": [
+          [
+            5.88596,
+            4.79084,
+            4.60885
+          ],
+          [
+            4.79084,
+            5.88278,
+            3.96749
+          ],
+          [
+            4.60885,
+            3.96749,
+            5.87791
+          ]
+        ],
+        "worst_bucket_examples": [
+          "bluff",
+          "buddy",
+          "buggy",
+          "bulky",
+          "bully",
+          "bunch",
+          "bunny",
+          "chuck",
+          "chump",
+          "chunk"
+        ]
+      }
+    },
+    {
+      "N": 4,
+      "optimal_all": {
+        "label": "Optimal (All Valid Guesses)",
+        "words": [
+          "doubt",
+          "milch",
+          "grype",
+          "fawns"
+        ],
+        "joint_entropy": 11.10547,
+        "sum_entropy": 17.62811,
+        "redundancy": 6.52264,
+        "exp_rem": 1.07603,
+        "max_bucket": 5,
+        "num_buckets": 2235,
+        "unique_solves": 2160,
+        "unique_solve_pct": 93.30454,
+        "round2_guaranteed": 2310,
+        "round2_guaranteed_pct": 99.78402,
+        "unique_letters": 20,
+        "letter_overlap": 0,
+        "avg_rounds": 2.0,
+        "marginal_gains": [
+          4.43739,
+          3.71523,
+          2.34544,
+          0.60741
+        ],
+        "pairwise_mi": [
+          [
+            4.43739,
+            0.66063,
+            0.76313,
+            0.65143
+          ],
+          [
+            0.66063,
+            4.37586,
+            0.72302,
+            0.58963
+          ],
+          [
+            0.76313,
+            0.72302,
+            4.63966,
+            0.61946
+          ],
+          [
+            0.65143,
+            0.58963,
+            0.61946,
+            4.1752
+          ]
+        ],
+        "worst_bucket_examples": [
+          "skate",
+          "stake",
+          "state",
+          "stave",
+          "tease"
+        ]
+      },
+      "optimal_disjoint": {
+        "label": "Optimal (Zero Letter Overlap)",
+        "words": [
+          "doubt",
+          "milch",
+          "grype",
+          "fawns"
+        ],
+        "joint_entropy": 11.10547,
+        "sum_entropy": 17.62811,
+        "redundancy": 6.52264,
+        "exp_rem": 1.07603,
+        "max_bucket": 5,
+        "num_buckets": 2235,
+        "unique_solves": 2160,
+        "unique_solve_pct": 93.30454,
+        "round2_guaranteed": 2310,
+        "round2_guaranteed_pct": 99.78402,
+        "unique_letters": 20,
+        "letter_overlap": 0,
+        "avg_rounds": 2.0,
+        "marginal_gains": [
+          4.43739,
+          3.71523,
+          2.34544,
+          0.60741
+        ],
+        "pairwise_mi": [
+          [
+            4.43739,
+            0.66063,
+            0.76313,
+            0.65143
+          ],
+          [
+            0.66063,
+            4.37586,
+            0.72302,
+            0.58963
+          ],
+          [
+            0.76313,
+            0.72302,
+            4.63966,
+            0.61946
+          ],
+          [
+            0.65143,
+            0.58963,
+            0.61946,
+            4.1752
+          ]
+        ],
+        "worst_bucket_examples": [
+          "skate",
+          "stake",
+          "state",
+          "stave",
+          "tease"
+        ]
+      },
+      "optimal_answers": {
+        "label": "Optimal (Answers Only)",
+        "words": [
+          "wench",
+          "gourd",
+          "maybe",
+          "spilt"
+        ],
+        "joint_entropy": 11.09136,
+        "sum_entropy": 18.5429,
+        "redundancy": 7.45154,
+        "exp_rem": 1.09158,
+        "max_bucket": 4,
+        "num_buckets": 2220,
+        "unique_solves": 2134,
+        "unique_solve_pct": 92.18143,
+        "round2_guaranteed": 2315,
+        "round2_guaranteed_pct": 100.0,
+        "unique_letters": 19,
+        "letter_overlap": 1,
+        "avg_rounds": 1.99827,
+        "marginal_gains": [
+          4.34933,
+          3.86861,
+          1.89062,
+          0.9828
+        ],
+        "pairwise_mi": [
+          [
+            4.34933,
+            0.72671,
+            1.43744,
+            0.79092
+          ],
+          [
+            0.72671,
+            4.59532,
+            0.89086,
+            0.88817
+          ],
+          [
+            1.43744,
+            0.89086,
+            4.58327,
+            0.83643
+          ],
+          [
+            0.79092,
+            0.88817,
+            0.83643,
+            5.01498
+          ]
+        ],
+        "worst_bucket_examples": [
+          "flair",
+          "frail",
+          "rival",
+          "viral"
+        ]
+      },
+      "naive_top_n": {
+        "label": "Naive Top-N Single Openers",
+        "words": [
+          "soare",
+          "roate",
+          "raise",
+          "raile"
+        ],
+        "joint_entropy": 8.75954,
+        "sum_entropy": 23.51236,
+        "redundancy": 14.75282,
+        "exp_rem": 8.45659,
+        "max_bucket": 34,
+        "num_buckets": 705,
+        "unique_solves": 321,
+        "unique_solve_pct": 13.86609,
+        "round2_guaranteed": 979,
+        "round2_guaranteed_pct": 42.28942,
+        "unique_letters": 8,
+        "letter_overlap": 12,
+        "avg_rounds": 2.33521,
+        "marginal_gains": [
+          5.88596,
+          1.09194,
+          1.03052,
+          0.75112
+        ],
+        "pairwise_mi": [
+          [
+            5.88596,
+            4.79084,
+            4.60885,
+            3.82922
+          ],
+          [
+            4.79084,
+            5.88278,
+            3.96749,
+            3.92287
+          ],
+          [
+            4.60885,
+            3.96749,
+            5.87791,
+            4.93657
+          ],
+          [
+            3.82922,
+            3.92287,
+            4.93657,
+            5.86571
+          ]
+        ],
+        "worst_bucket_examples": [
+          "breed",
+          "buyer",
+          "cheer",
+          "creed",
+          "creek",
+          "creep",
+          "cyber",
+          "defer",
+          "demur",
+          "derby"
+        ]
+      }
+    },
+    {
+      "N": 5,
+      "optimal_all": {
+        "label": "Optimal (All Valid Guesses)",
+        "words": [
+          "upbow",
+          "comfy",
+          "daven",
+          "kight",
+          "seral"
+        ],
+        "joint_entropy": 11.16211,
+        "sum_entropy": 21.85081,
+        "redundancy": 10.6887,
+        "exp_rem": 1.01469,
+        "max_bucket": 2,
+        "num_buckets": 2298,
+        "unique_solves": 2281,
+        "unique_solve_pct": 98.53132,
+        "round2_guaranteed": 2315,
+        "round2_guaranteed_pct": 100.0,
+        "unique_letters": 22,
+        "letter_overlap": 3,
+        "avg_rounds": 1.99957,
+        "marginal_gains": [
+          3.53991,
+          2.75274,
+          3.27483,
+          1.26365,
+          0.33098
+        ],
+        "pairwise_mi": [
+          [
+            3.53991,
+            1.14316,
+            0.61993,
+            0.35496,
+            0.80673
+          ],
+          [
+            1.14316,
+            3.8959,
+            0.69807,
+            0.49951,
+            0.91247
+          ],
+          [
+            0.61993,
+            0.69807,
+            4.73324,
+            0.62278,
+            2.528
+          ],
+          [
+            0.35496,
+            0.49951,
+            0.62278,
+            3.9423,
+            0.81561
+          ],
+          [
+            0.80673,
+            0.91247,
+            2.528,
+            0.81561,
+            5.73946
+          ]
+        ],
+        "worst_bucket_examples": [
+          "slate",
+          "stale"
+        ]
+      },
+      "optimal_disjoint": {
+        "label": "Optimal (Zero Letter Overlap)",
+        "words": [
+          "waqfs",
+          "cimex",
+          "vozhd",
+          "blunk",
+          "grypt"
+        ],
+        "joint_entropy": 11.14397,
+        "sum_entropy": 18.93813,
+        "redundancy": 7.79416,
+        "exp_rem": 1.03456,
+        "max_bucket": 4,
+        "num_buckets": 2278,
+        "unique_solves": 2243,
+        "unique_solve_pct": 96.88985,
+        "round2_guaranteed": 2315,
+        "round2_guaranteed_pct": 100.0,
+        "unique_letters": 25,
+        "letter_overlap": 0,
+        "avg_rounds": 2.0,
+        "marginal_gains": [
+          3.2962,
+          3.707,
+          2.05303,
+          1.6075,
+          0.48025
+        ],
+        "pairwise_mi": [
+          [
+            3.2962,
+            0.39915,
+            0.28253,
+            0.43692,
+            0.3741
+          ],
+          [
+            0.39915,
+            4.10615,
+            0.44683,
+            0.51929,
+            0.60052
+          ],
+          [
+            0.28253,
+            0.44683,
+            3.12581,
+            0.35628,
+            0.4132
+          ],
+          [
+            0.43692,
+            0.51929,
+            0.35628,
+            4.01569,
+            0.65089
+          ],
+          [
+            0.3741,
+            0.60052,
+            0.4132,
+            0.65089,
+            4.39428
+          ]
+        ],
+        "worst_bucket_examples": [
+          "puree",
+          "purer",
+          "rupee",
+          "upper"
+        ]
+      },
+      "optimal_answers": {
+        "label": "Optimal (Answers Only)",
+        "words": [
+          "slack",
+          "brown",
+          "fudge",
+          "myrrh",
+          "pivot"
+        ],
+        "joint_entropy": 11.1552,
+        "sum_entropy": 21.26776,
+        "redundancy": 10.11256,
+        "exp_rem": 1.0216,
+        "max_bucket": 2,
+        "num_buckets": 2290,
+        "unique_solves": 2265,
+        "unique_solve_pct": 97.84017,
+        "round2_guaranteed": 2315,
+        "round2_guaranteed_pct": 100.0,
+        "unique_letters": 22,
+        "letter_overlap": 3,
+        "avg_rounds": 1.99784,
+        "marginal_gains": [
+          4.74847,
+          3.4972,
+          2.11751,
+          0.55124,
+          0.24078
+        ],
+        "pairwise_mi": [
+          [
+            4.74847,
+            0.82994,
+            0.71173,
+            0.6773,
+            0.75225
+          ],
+          [
+            0.82994,
+            4.32714,
+            0.64979,
+            1.32704,
+            1.28268
+          ],
+          [
+            0.71173,
+            0.64979,
+            4.16994,
+            0.5205,
+            0.67549
+          ],
+          [
+            0.6773,
+            1.32704,
+            0.5205,
+            3.65129,
+            0.5066
+          ],
+          [
+            0.75225,
+            1.28268,
+            0.67549,
+            0.5066,
+            4.37092
+          ]
+        ],
+        "worst_bucket_examples": [
+          "odder",
+          "rodeo"
+        ]
+      },
+      "naive_top_n": {
+        "label": "Naive Top-N Single Openers",
+        "words": [
+          "soare",
+          "roate",
+          "raise",
+          "raile",
+          "reast"
+        ],
+        "joint_entropy": 9.03965,
+        "sum_entropy": 29.37782,
+        "redundancy": 20.33816,
+        "exp_rem": 7.06134,
+        "max_bucket": 33,
+        "num_buckets": 825,
+        "unique_solves": 418,
+        "unique_solve_pct": 18.05616,
+        "round2_guaranteed": 1319,
+        "round2_guaranteed_pct": 56.97624,
+        "unique_letters": 8,
+        "letter_overlap": 17,
+        "avg_rounds": 2.21382,
+        "marginal_gains": [
+          5.88596,
+          1.09194,
+          1.03052,
+          0.75112,
+          0.28011
+        ],
+        "pairwise_mi": [
+          [
+            5.88596,
+            4.79084,
+            4.60885,
+            3.82922,
+            4.41903
+          ],
+          [
+            4.79084,
+            5.88278,
+            3.96749,
+            3.92287,
+            4.55607
+          ],
+          [
+            4.60885,
+            3.96749,
+            5.87791,
+            4.93657,
+            4.4401
+          ],
+          [
+            3.82922,
+            3.92287,
+            4.93657,
+            5.86571,
+            3.59727
+          ],
+          [
+            4.41903,
+            4.55607,
+            4.4401,
+            3.59727,
+            5.86546
+          ]
+        ],
+        "worst_bucket_examples": [
+          "bobby",
+          "bongo",
+          "booby",
+          "boozy",
+          "bough",
+          "bound",
+          "comfy",
+          "conch",
+          "condo",
+          "couch"
+        ]
+      }
+    }
+  ]
+}
