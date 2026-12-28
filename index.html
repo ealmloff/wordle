@@ -9,7 +9,7 @@
   <script defer src="data.js"></script>
   <script defer src="engine.js?v=boards1"></script>
   <script defer src="machine.js?v=boards1"></script>
-  <script defer src="app.js?v=boards1"></script>
+  <script defer src="app.js?v=autoplay1"></script>
 </head>
 <body>
 <header id="top">
@@ -36,7 +36,7 @@
         <span class="live" id="live"></span>
         <svg id="parts" aria-hidden="true"></svg>
         <div id="board" role="group" aria-label="Player machines"></div>
-        <output id="shared"></output>
+        <output id="shared" aria-live="off"></output>
         <button id="explode" aria-pressed="false" title="Separate the layers">Explode view</button>
       </div>
       <figcaption class="transport">
@@ -44,7 +44,7 @@
         <button id="back" aria-label="Previous round" title="Previous round"></button>
         <button id="step" aria-label="Next round" title="Next round"></button>
         <button id="replay" aria-label="Replay this game" title="Replay this game"></button>
-        <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+        <button id="speed" title="Change playback speed" aria-label="Change playback speed"></button>
         <button id="new">New game</button>
       </figcaption>
     </figure>

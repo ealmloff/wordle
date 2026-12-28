@@ -69,8 +69,8 @@ function tiles(word,code) {
 }
 
 // Live game
-let openers, target='peach', report, game, index, timer, speed=1;
-let playing=false, ready=true, boardVisible=true;
+let openers, target=answers[Math.floor(Math.random()*answers.length)], report, game, index, timer, speed=4;
+let playing=!machine.motion.matches, loop=true, ready=true, boardVisible=true;
 function drawPool() {
   const steps=[{pool:answers},...game];
   const y=steps.map(({pool})=>30+76*bits(pool.length)/bits(1));
@@ -104,13 +104,15 @@ function schedule() {
   clearTimeout(timer);
   renderControls();
   if (!playing||!ready||document.hidden||!boardVisible) return;
-  timer=setTimeout(()=>display(index+1,true),1800/speed);
+  timer=game[index].done
+    ? setTimeout(randomGame,3600/speed)
+    : setTimeout(()=>display(index+1,true),1800/speed);
 }
 function display(next,animate) {
   index=next;
   const row=game[index], prior=game[index-1]?.pool||answers;
   const pool=row.pool;
-  if(row.done) playing=false;
+  if(row.done&&(!loop||machine.motion.matches)) playing=false;
   machine.paint(game.slice(0,index+1),animate,115/speed);
   $('shared').textContent=openers.length===1?`${pool.length} left`:`${pool.length} left together`;
   const point=$('pool').querySelectorAll('button')[index], view=$('pool').parentElement;
@@ -124,20 +126,19 @@ function display(next,animate) {
   ).join('');
   schedule();
 }
-function start(secret,play=false) {
+function start(secret,{play=playing,repeat=loop}={}) {
   target=secret;
+  loop=repeat;
   game=simulate(openers,target);
-  $('error').textContent='';
   drawPool();
   playing=play&&!machine.motion.matches;
   display(0,playing);
 }
 function randomGame() {
-  let next;
-  do {next=answers[Math.floor(Math.random()*answers.length)]} while(next===target);
-  start(next);
+  const offset=1+Math.floor(Math.random()*(answers.length-1));
+  start(answers[(answers.indexOf(target)+offset)%answers.length],{repeat:true});
 }
-function editTeam(play=false) {
+function editTeam(play=playing) {
   let sum=0;
   const words=[...$('inputs').querySelectorAll('input')].map(input=>{
     const word=clean(input), ok=valid.has(word);
@@ -161,7 +162,7 @@ function editTeam(play=false) {
   report=evaluate(words);
   const joint=report.joint_entropy;
   $('stats').textContent=`${fmt(joint)} bits ${words.length>1?`together · ${fmt(sum-joint)} shared · `:'· '}${fmt(report.exp_rem)} avg left`;
-  start(target,play);
+  start(target,{play});
 }
 function load(words,mode='custom',jump=false) {
   if(jump) $('s5').scrollIntoView({block:'start'});
@@ -181,7 +182,7 @@ function load(words,mode='custom',jump=false) {
     input.onfocus=()=>input.select();
     input.oninput=()=>{$('preset').value='custom';editTeam()};
   });
-  editTeam(jump);
+  editTeam(jump||playing);
 }
 function loadPair(pair,jump=false) {
   load(pair,pair.join(' '),jump);
@@ -203,8 +204,9 @@ $('play').onclick=()=>{
 $('back').onclick=()=>{playing=false;display(index-1,false)};
 $('step').onclick=()=>{playing=false;display(index+1,true)};
 $('replay').onclick=()=>{playing=true;display(0,true)};
+$('speed').textContent=speed+'×';
 $('speed').onclick=()=>{
-  speed=speed===1 ? 2 : speed===2 ? 0.5 : 1;
+  speed=speed===8 ? 0.5 : speed*2;
   $('speed').textContent=speed+'×';
   schedule();
 };
@@ -214,11 +216,21 @@ $('set').onclick=()=>{
   if(!answerSet.has(secret)) $('error').textContent='Choose a word from the original answer list.';
   else {
     $('secret').value='';
-    start(secret,true);
+    $('error').textContent='';
+    start(secret,{play:true,repeat:false});
   }
 };
 $('secret').onkeydown=e=>{if(e.key==='Enter') $('set').click()};
-$('worst').onclick=()=>start(report.buckets[0].list[0]);
+$('worst').onclick=()=>{
+  $('error').textContent='';
+  start(report.buckets[0].list[0],{play:false,repeat:false});
+};
+machine.motion.addEventListener('change',()=>{
+  if(machine.motion.matches) {
+    playing=false;
+    schedule();
+  }
+});
 document.addEventListener('visibilitychange',schedule);
 new IntersectionObserver(([entry])=>{
   boardVisible=entry.isIntersecting;
