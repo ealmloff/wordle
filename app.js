@@ -227,7 +227,7 @@ function highlight(id,i) {
   [...$(id).rows].forEach((row,j)=>row.classList.toggle('active',i===j));
 }
 const rivals=['raise','slate'];
-let chosen=duos[0], comparing=false;
+let chosen=duos.find(pair=>pair.join(' ')==='other snail'), comparing=false;
 loadPair(chosen);
 function pairScore([a,b]) {
   const h1=solo(a).joint_entropy, h2=solo(b).joint_entropy;
