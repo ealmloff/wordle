@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wordle Lab — Playing together</title>
   <meta name="description" content="Watch a game unfold. Compare balanced Wordle pairs and design an opening for one to five players.">
-  <link rel="stylesheet" href="style.css?v=charts1">
+  <link rel="stylesheet" href="style.css?v=boards1">
   <script defer src="data.js"></script>
-  <script defer src="engine.js?v=charts1"></script>
-  <script defer src="machine.js?v=charts1"></script>
-  <script defer src="app.js?v=charts1"></script>
+  <script defer src="engine.js?v=boards1"></script>
+  <script defer src="machine.js?v=boards1"></script>
+  <script defer src="app.js?v=boards1"></script>
 </head>
 <body>
 <header id="top">
@@ -23,30 +23,32 @@
   <section class="spread opening" id="s5">
     <div class="intro">
       <h1>Wordle for <em id="number">two</em>.</h1>
+      <div class="line flat">
+        <span>Players</span>
+        <div id="players" class="options" role="group" aria-label="Number of players"></div>
+      </div>
       <p>One secret word. Everyone guesses at once, then shares the clues.</p>
     </div>
     <figure class="machine">
       <div class="paper" id="stage">
         <span class="label left">FIG_001</span>
-        <span class="label right">[ Word machine ]</span>
+        <span class="label right">[ Shared clues ]</span>
         <span class="live" id="live"></span>
-        <svg viewBox="0 0 660 500" id="board" role="img" aria-label="Animated mechanical guess board"></svg>
+        <svg id="parts" aria-hidden="true"></svg>
+        <div id="board" role="group" aria-label="Player machines"></div>
+        <output id="shared"></output>
         <button id="explode" aria-pressed="false" title="Separate the layers">Explode view</button>
       </div>
       <figcaption class="transport">
         <button id="play" class="solid"></button>
-        <button id="back" aria-label="Previous guess" title="Previous guess"></button>
-        <button id="step" aria-label="Next guess" title="Next guess"></button>
+        <button id="back" aria-label="Previous round" title="Previous round"></button>
+        <button id="step" aria-label="Next round" title="Next round"></button>
         <button id="replay" aria-label="Replay this game" title="Replay this game"></button>
         <button id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
         <button id="new">New game</button>
       </figcaption>
     </figure>
     <div class="setup">
-      <div class="line">
-        <span>Players</span>
-        <div id="players" class="options" role="group" aria-label="Number of players"></div>
-      </div>
       <div class="line flat">
         <label for="preset">Opening words</label>
         <select id="preset">
@@ -61,9 +63,6 @@
       </div>
       <div id="inputs"></div>
       <div id="stats" class="micro"></div>
-      <div class="line flat"><span>Possible answers</span><small>Log scale · pick a guess</small></div>
-      <div class="paper timeline"><div id="pool" role="group" aria-label="Answers remaining after each guess"></div></div>
-      <div class="micro" id="survivors"></div>
       <div class="line flat extra">
       <details id="settings">
         <summary>Choose a secret word</summary>
@@ -75,6 +74,11 @@
       </details>
       <details><summary>Guess log</summary><div id="history"></div></details>
       </div>
+    </div>
+    <div class="progress">
+      <div class="line flat"><span>Shared answers left</span><small>Log scale · pick a round</small></div>
+      <div class="paper timeline"><div id="pool" role="group" aria-label="Answers remaining after each round"></div></div>
+      <div class="micro" id="survivors"></div>
     </div>
   </section>
   <section class="spread" id="duos">
@@ -185,7 +189,7 @@
     <p>2,315 equally likely <a href="https://gist.github.com/cfreshman/a03ef2cba789d8cf00c08f767e0fad7b">original answers</a> and 10,657 <a href="https://gist.github.com/cfreshman/cdcdf777450c5b5301e439061d29694c">other guesses</a>. Not the current NYT list.</p>
     <p>Bits = −Σ p log₂ p, where p is the fraction of answers giving each feedback pattern. Joint scores use all players’ patterns together. Even distinct letters can rule out the same answers. Shared bits = sum of solo scores − joint score.</p>
     <p>Scores are exact; team sets are search results, not proven optima. “Build from pair” starts with the first word, adds its partner, then adds the answer with the biggest information gain at each step. Head-to-head wins go to the pair that solves in fewer rounds.</p>
-    <p>The live solver picks distinct remaining answers for up to six rounds. Clues arrive one row at a time, but everyone locks in before each round. Solo rankings use a separate greedy entropy solver with a bonus for possible answers.</p>
+    <p>Each player locks in one guess before the round reveals. The team splits the remaining answers, doubling up when fewer answers than players remain. “Left solo” counts answers matching only that player’s clues. Solo rankings use a separate greedy entropy solver with a bonus for possible answers.</p>
   </details>
   <a href="https://github.com/ealmloff/wordle">Source ↗</a>
   <a href="#top">Back to top ↑</a>

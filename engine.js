@@ -74,20 +74,24 @@ function planRound(pool,n) {
 }
 
 function simulate(words,secret) {
-  const rows=[];
+  const rounds=[];
   let pool=answers;
+  const individual=words.map(()=>answers);
   for(let round=1;round<=6;round++){
-    const guesses=round===1?words:planRound(pool,words.length);
-    const hit=guesses.includes(secret);
-    guesses.forEach((word,i)=>{
+    const plan=round===1?words:planRound(pool,words.length);
+    // When fewer candidates than players remain, every board still takes a turn.
+    const guesses=words.map((_,i)=>{
+      const word=plan[i%plan.length];
       const code=pattern(word,secret);
-      pool=pool.filter(a=>pattern(word,a)===code);
-      const end=i===guesses.length-1;
-      rows.push({word,code,pool,round,player:i+1,win:end&&hit,done:end&&(hit||round===6)});
+      individual[i]=individual[i].filter(a=>pattern(word,a)===code);
+      return {word,code,soloLeft:individual[i].length};
     });
-    if(hit) break;
+    pool=pool.filter(a=>guesses.every(({word,code})=>pattern(word,a)===code));
+    const win=plan.includes(secret);
+    rounds.push({round,guesses,pool,win,done:win||round===6});
+    if(win) break;
   }
-  return rows;
+  return rounds;
 }
 
 // Answers with identical feedback share a plan. Visit each branch only once.

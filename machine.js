@@ -2,8 +2,6 @@ const machine = (() => {
   const board = document.getElementById('board');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const blue = '#163cff';
-  const mono = (x, y, text, size = 12, color = blue) =>
-    `<text x="${x}" y="${y}" stroke="none" fill="${color}" font-size="${size}" text-anchor="middle">${text}</text>`;
   const repeat = (n, fn) => Array.from({length:n}, (_,i)=>fn(i)).join('');
   // Project the front and right faces of a rounded slab onto the drawing plane.
   const plane = 'matrix(.92 .41 -.72 .59 315 53)';
@@ -37,7 +35,7 @@ const machine = (() => {
   ];
   const position = (i) => `translate(${31+i%5*59} ${44+Math.floor(i/5)*58})`;
   const wire = 'M428 110 C485 63 510 96 554 57 S572 0 622 -14';
-  board.innerHTML = `
+  document.getElementById('parts').innerHTML = `
     <defs>
       <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4">
         <path d="M0 4L4 0" stroke="${blue}" stroke-width="1.3"/>
@@ -47,7 +45,8 @@ const machine = (() => {
         <path d="M5 43V9Q5 5 9 5H44" opacity=".38" fill="none"/>
         <path d="M8 46H42Q47 46 47 41V9" opacity=".5" fill="none"/>
       </g>`).join('')}
-    </defs>
+    </defs>`;
+  const grid = `
     <g stroke="${blue}" stroke-width="1.25" stroke-linejoin="round" fill="none">
       <g class="layer base">
         <g transform="translate(0 40) ${plane}">
@@ -70,10 +69,10 @@ const machine = (() => {
           ${repeat(30,i=>`<g transform="${position(i)}">${rect(6,6,39,38,5,'#f9fbff')}${rect(17,17,17,16,2,'#acbeff')}</g>`)}
           ${repeat(4,i=>`<g transform="translate(${i%2?342:13} ${i<2?17:392})"><circle r="4" fill="#e3eaff"/><path d="M-2 2L2 -2"/></g>`)}
           ${rect(24,11,102,19,3,blue)}
-          <text id="lcd" x="75" y="25" font-size="13" fill="#fff" stroke="none" text-anchor="middle" letter-spacing="2"></text>
+          <text class="lcd" x="75" y="25" font-size="13" fill="#fff" stroke="none" text-anchor="middle" letter-spacing="2"></text>
           ${repeat(6,i=>`<circle class="led" cx="${143+i*13}" cy="21" r="3.6"/>`)}
           ${repeat(14,i=>rect(264+5*i,14,1.6,13,1,blue))}
-          ${repeat(6,i=>`<g class="player" transform="translate(13 ${78+i*58})"></g>`)}
+          ${repeat(6,i=>`<text x="13" y="${78+i*58}" font-size="12" stroke="none" fill="${blue}" text-anchor="middle">${i+1}</text>`)}
           ${repeat(12,i=>`<path d="M${236+i*6} 413l7 9" stroke-width="2.4"/>`)}
           <path d="M363 366v-54l6 8v54z" fill="white"/>
           ${repeat(8,i=>`<path d="M365 ${321+i*6}l2 3"/>`)}
@@ -87,7 +86,14 @@ const machine = (() => {
         ${repeat(30,i=>`<g transform="${position(i)}"><g class="press"><use href="#cap3"/><text x="26" y="36" font-size="34" font-weight="bold" fill="#1534d2" text-anchor="middle" stroke="none"></text></g></g>`)}
       </g></g>
     </g>`;
-  const keys = [...board.querySelectorAll('.press')];
+  function createBoards(words) {
+    board.dataset.count=words.length;
+    board.innerHTML=words.map((word,i)=>`<figure class="player">
+      <figcaption>Player ${i+1} · <b>${word.toUpperCase()}</b></figcaption>
+      <svg viewBox="0 0 660 500" role="img">${grid}</svg>
+      <small></small>
+    </figure>`).join('');
+  }
   const context = window.AudioContext && new AudioContext();
   const sound = document.querySelector('#sound');
   function click() {
@@ -115,31 +121,39 @@ const machine = (() => {
     click();
   };
   let timers=[];
-  function paint(rows,animate,interval) {
+  function paint(rounds,animate,interval) {
     timers.forEach(clearTimeout);timers=[];
-    const last=rows.at(-1);
-    const seen=rows.slice(-6);
-    board.setAttribute('aria-label',seen.map(r=>`Round ${r.round}, player ${r.player}, ${r.word}, ${decode(r.code).map(n=>['absent','misplaced','correct'][n]).join(', ')}`).join('. '));
-    board.querySelector('#lcd').textContent=`ROUND 0${last.round}`;
-    board.querySelectorAll('.led').forEach((lamp,i)=>lamp.setAttribute('fill',i<last.round?blue:'#fff'));
-    board.querySelectorAll('.player').forEach((p,i)=>p.innerHTML=seen[i]?mono(0,0,'P'+seen[i].player,10):'');
-    keys.forEach((key,i)=>{
-      key.getAnimations().forEach(a=>a.cancel());
-      const row=seen[Math.floor(i/5)], col=i%5;
-      const face=(state,letter)=>{
-        key.firstElementChild.setAttribute('href',`#cap${state}`);
-        key.lastElementChild.textContent=letter;
-      };
-      const show=()=>row?face(decode(row.code)[col],row.word[col].toUpperCase()):face(3,'');
-      if(animate && row===last && !motion.matches){
-        face(3,row.word[col].toUpperCase());
-        timers.push(setTimeout(()=>{
-          show();
-          click();
-          key.animate([{transform:'translate(0,0)'},{transform:'translate(8px,10px)'},{transform:'translate(0,0)'}],{duration:interval*1.9,easing:'ease-out'});
-        },col*interval));
-      }else show();
+    const columns=Array.from({length:5},()=>[]);
+    [...board.children].forEach((player,p)=>{
+      const seen=rounds.map(r=>r.guesses[p]);
+      const current=seen.at(-1);
+      player.querySelector('svg').setAttribute('aria-label',`Player ${p+1}. `+seen.map((r,i)=>
+        `Round ${i+1}, ${r.word}, ${decode(r.code).map(n=>['absent','misplaced','correct'][n]).join(', ')}`
+      ).join('. '));
+      player.querySelector('small').textContent=`${current.soloLeft} left solo`;
+      player.querySelector('.lcd').textContent=`ROUND 0${seen.length}`;
+      player.querySelectorAll('.led').forEach((lamp,i)=>lamp.setAttribute('fill',i<seen.length?blue:'#fff'));
+      player.querySelectorAll('.press').forEach((key,i)=>{
+        key.getAnimations().forEach(a=>a.cancel());
+        const row=seen[Math.floor(i/5)], col=i%5;
+        const cap=key.firstElementChild;
+        const state=row?decode(row.code)[col]:3;
+        key.lastElementChild.textContent=row?row.word[col].toUpperCase():'';
+        if(animate && row===current && !motion.matches){
+          cap.setAttribute('href','#cap3');
+          columns[col].push(()=>{
+            cap.setAttribute('href',`#cap${state}`);
+            key.animate([{transform:'translate(0,0)'},{transform:'translate(8px,10px)'},{transform:'translate(0,0)'}],{duration:interval*1.9,easing:'ease-out'});
+          });
+        }else cap.setAttribute('href',`#cap${state}`);
+      });
+    });
+    columns.forEach((keys,col)=>{
+      if(keys.length) timers.push(setTimeout(()=>{
+        keys.forEach(reveal=>reveal());
+        click();
+      },col*interval));
     });
   }
-  return {paint, motion};
+  return {createBoards, paint, motion};
 })();

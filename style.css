@@ -31,9 +31,12 @@ nav a:hover { color:var(--blue) }
 #sound { min-width:97px; justify-content:flex-start }
 .spread { display:grid; grid-template-columns:1fr 1fr; gap:0 6%; padding:60px 0 66px; scroll-margin-top:8px }
 .spread > * { min-width:0 }
-.opening { grid-template-columns:55% 1fr; grid-template-rows:auto 1fr; gap:0 5%; padding-top:44px; padding-bottom:50px }
-.intro { grid-column:2; padding-top:4px }
-.machine { grid-area:1/1/3/2; align-self:center }
+.opening { padding-top:32px; padding-bottom:40px }
+.intro,.machine { grid-column:1/-1 }
+.intro { display:grid; grid-template-columns:1fr auto; align-items:center }
+.intro .line { gap:24px }
+.intro p { grid-row:2; grid-column:1/-1 }
+.machine { margin-bottom:12px }
 h1,h2,h3,p,figure { margin:0 }
 h1,h2,h3 { font-weight:400; line-height:1.08; letter-spacing:-.05em }
 h1,h2 { font-size:clamp(42px,4.3vw,68px) }
@@ -51,7 +54,18 @@ p { margin:14px 0 24px; max-width:54ch }
 .right,#explode { right:8px }
 .live,#explode { bottom:10px; display:flex; align-items:center; gap:7px; padding:2px 5px; color:var(--blue) }
 .live::before { content:""; width:7px; height:7px; border-radius:100%; background:currentColor }
-#board { color:var(--blue); user-select:none }
+#parts { position:absolute; width:0; height:0 }
+#board { display:flex; justify-content:center; flex-wrap:wrap; color:var(--blue); user-select:none; padding:20px 22px 0; row-gap:18px }
+#board .player { flex:0 0 50%; max-width:460px; text-align:center; min-width:0 }
+#board[data-count="1"] .player { flex-basis:100%; max-width:520px }
+#board[data-count="1"] small { display:none }
+#board[data-count="3"] .player { flex-basis:33.33% }
+#board[data-count="4"] .player { flex-basis:25% }
+#board[data-count="5"] .player { flex-basis:20% }
+#board figcaption { font:14px var(--mono); text-transform:uppercase; letter-spacing:.04em }
+#board svg { overflow:hidden; margin:6px auto }
+#board small { color:var(--ink) }
+#shared { display:block; width:fit-content; text-align:center; font-weight:bold; margin:10px auto 12px; padding:4px 12px; background:var(--soft) }
 #board text,#venn text,#curve text,#bars text { font-family:var(--mono) }
 .layer { transition:transform .65s cubic-bezier(.22,.74,.23,1) }
 .exploded .keys { transform:translateY(-50px) }
@@ -82,6 +96,7 @@ input:not([type=range]) { text-transform:uppercase; letter-spacing:.12em; border
 .slot input:not([type=range]) { width:100%; font:bold 21px/1.45 var(--mono); letter-spacing:.37em; text-indent:.37em; background:var(--soft); border-color:#adbcff }
 input[aria-invalid=true]:not([type=range]) { color:#a2341a; border-color:#a2341a }
 .slot small { display:block; text-align:center; margin-top:6px; font-size:12px }
+.slot small:first-child { margin:0 0 5px }
 small,.micro { display:block; color:var(--muted); font-size:12px }
 #stats { text-align:center; padding:10px 0 15px; border-bottom:1px solid var(--rule) }
 output { color:var(--blue); font-size:15px }
@@ -186,7 +201,7 @@ footer p { font:16px/1.5 Georgia,serif }
 @media(max-width:1000px){
   .pairlist th { font-size:10px; padding-inline:3px }
   .pairlist :is(td,th):nth-child(3) { padding-inline:6px }
-  .opening { grid-template-columns:51% 1fr; gap:0 4% }
+  #board[data-count="5"] .player { flex-basis:33.33% }
   body { width:93% }
   .spread { padding-block:34px 42px }
   .transport { gap:5px }
@@ -202,6 +217,17 @@ footer p { font:16px/1.5 Georgia,serif }
   #sound { min-width:0; font-size:12px }
   .spread { display:flex; flex-direction:column; gap:26px; padding:32px 0 40px }
   .opening { gap:12px; padding-top:20px }
+  .intro { display:flex; flex-direction:column; align-items:stretch }
+  .intro p { order:1 }
+  .intro .line { order:2; padding-bottom:0; gap:6px }
+  #board { padding:16px 6px 0 }
+  #board .player:nth-child(n) { flex-basis:50% }
+  #board[data-count="1"] .player { flex-basis:100% }
+  #board figcaption { font-size:clamp(10px,2.8vw,13px) }
+  #board small { font-size:11px }
+  #stage .label { display:none }
+  #shared { font-size:12px; margin:10px auto 36px }
+  .machine { margin-bottom:0 }
   .intro p { margin-bottom:3px }
   .machine { width:100% }
   h1,h2 { font-size:42px }

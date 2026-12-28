@@ -72,16 +72,16 @@ function tiles(word,code) {
 let openers, target='peach', report, game, index, timer, speed=1;
 let playing=false, ready=true, boardVisible=true;
 function drawPool() {
-  const steps=[{word:'Start',pool:answers},...game];
+  const steps=[{pool:answers},...game];
   const y=steps.map(({pool})=>30+76*bits(pool.length)/bits(1));
   const points=y.map((v,i)=>`${i+.5},${v}`).join(' ');
   $('pool').style.minWidth=`${steps.length*44}px`;
   $('pool').innerHTML=`<svg viewBox="0 0 ${steps.length} 140" preserveAspectRatio="none" aria-hidden="true">
     <polygon points=".5,106 ${points}" fill="#163cff12"/>
     <polyline points="${points}" stroke="${blue}" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
-    </svg>`+steps.map(({word,pool},i)=>{
+    </svg>`+steps.map(({pool},i)=>{
       const tag=i?'button':'span';
-      return `<${tag} style="--y:${y[i]}px"><b>${pool.length.toLocaleString('en-US')}</b>${upper(word)}</${tag}>`;
+      return `<${tag} style="--y:${y[i]}px"><b>${pool.length.toLocaleString('en-US')}</b>${i?'R'+i:'START'}</${tag}>`;
     }).join('');
   $('pool').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
     playing=false;
@@ -97,8 +97,8 @@ function renderControls() {
     b.disabled=!ready;
     b.setAttribute('aria-pressed',i===index);
   });
-  $('live').textContent=!ready?'Editing':row.win?`Solved · ${upper(target)}`:row.done?`Missed · ${upper(target)}`:
-    `${playing?'Live':'Paused'} · Round 0${row.round}`;
+  const status=row.win?'Solved':row.done?'Missed':playing?'Live':'Paused';
+  $('live').textContent=ready?`${status} · Round 0${row.round}`:'Editing';
 }
 function schedule() {
   clearTimeout(timer);
@@ -112,13 +112,16 @@ function display(next,animate) {
   const pool=row.pool;
   if(row.done) playing=false;
   machine.paint(game.slice(0,index+1),animate,115/speed);
+  $('shared').textContent=openers.length===1?`${pool.length} left`:`${pool.length} left together`;
   const point=$('pool').querySelectorAll('button')[index], view=$('pool').parentElement;
   view.scrollLeft=point.offsetLeft+(point.offsetWidth-view.clientWidth)/2;
   const found=pool.slice(0,7).map(upper).join(' · ');
   $('survivors').textContent=row.done?
     `${row.win?'Solved':'Missed'} in ${row.round} round${row.round===1?'':'s'} · ${upper(target)}`:
-    `${upper(row.word)}  +${fmt(Math.log2(prior.length/pool.length))} bits  /  ${found}${pool.length>7?' …':''}`;
-  $('history').innerHTML=game.slice(0,index+1).map(r=>`<div>R${r.round} · P${r.player} ${tiles(r.word,r.code)} ${r.pool.length} left</div>`).join('');
+    `R${row.round}  +${fmt(Math.log2(prior.length/pool.length))} bits  /  ${found}${pool.length>7?' …':''}`;
+  $('history').innerHTML=game.slice(0,index+1).map(r=>
+    `<div>R${r.round} · ${r.pool.length} left${r.guesses.map((g,i)=>`<div>P${i+1} ${tiles(g.word,g.code)}</div>`).join('')}</div>`
+  ).join('');
   schedule();
 }
 function start(secret,play=false) {
@@ -127,7 +130,7 @@ function start(secret,play=false) {
   $('error').textContent='';
   drawPool();
   playing=play&&!machine.motion.matches;
-  display(playing?0:game.length-1,playing);
+  display(0,playing);
 }
 function randomGame() {
   let next;
@@ -154,6 +157,7 @@ function editTeam(play=false) {
     schedule(); return;
   }
   openers=words;
+  machine.createBoards(words);
   report=evaluate(words);
   const joint=report.joint_entropy;
   $('stats').textContent=`${fmt(joint)} bits ${words.length>1?`together · ${fmt(sum-joint)} shared · `:'· '}${fmt(report.exp_rem)} avg left`;
@@ -171,6 +175,7 @@ function load(words,mode='custom',jump=false) {
   $('fromPair').hidden=words.length===2;
   $('preset').value=mode==='pair'&&words.length===2?words.join(' '):mode;
   $('inputs').innerHTML=words.map((word,i)=>`<label class="slot">
+    <small>Player ${i+1}</small>
     <input aria-label="Player ${i+1} opener" maxlength="5" spellcheck="false" autocomplete="off" value="${upper(word)}"><small></small></label>`).join('');
   $('inputs').querySelectorAll('input').forEach(input=>{
     input.onfocus=()=>input.select();
@@ -335,7 +340,7 @@ function showExample(i) {
   $('race').innerHTML=[chosen,rivals].map(team=>{
     const game=simulate(team,secret), last=game.at(-1);
     return `<div><strong>${team.map(upper).join(' + ')}</strong>
-      <div class="track">${game.map(r=>tiles(r.word,r.code)).join('')}</div>
+      <div class="track">${game.flatMap(r=>r.guesses.map(g=>tiles(g.word,g.code))).join('')}</div>
       <output>${last.win?`${last.round} round${last.round===1?'':'s'}`:'Missed'}</output></div>`;
   }).join('');
 }
